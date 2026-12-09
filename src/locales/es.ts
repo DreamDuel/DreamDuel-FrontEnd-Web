@@ -596,21 +596,26 @@ export default {
         content: 'Solo con los proveedores que necesitamos para funcionar: el alojamiento de la web y de la API, el proveedor de servidores de generación de imágenes, PayPal para los pagos y Microsoft Clarity para entender cómo se usa la web (páginas visitadas, clics, tipo de navegador y dirección IP). Algunos de estos proveedores están fuera de tu país. También podemos compartir datos si la ley nos obliga.'
       },
       section7: {
+        title: 'Analítica (Microsoft Clarity)',
+        // TODO(legal): confirmar si hace falta un aviso o consentimiento de cookies de analítica antes de cargar Clarity.
+        content: 'Usamos Microsoft Clarity para entender cómo se usa la web y mejorarla. Clarity recoge las páginas que visitas, los clics, el desplazamiento y los movimientos del ratón, el tipo de dispositivo y navegador, y una ubicación aproximada a partir de tu dirección IP, y con eso genera mapas de calor y grabaciones anónimas de la sesión. Todos los campos de texto (tu descripción, tu código de suscripción y tu email) se enmascaran y no se envían, igual que tu código, tus descripciones y tus imágenes cuando aparecen en pantalla. Clarity no se carga en el panel de administración. Usa cookies propias de Microsoft; los datos los trata Microsoft según su declaración de privacidad.'
+      },
+      section8: {
         title: 'Cuánto tiempo los guardamos',
         // TODO(legal): definir los plazos de conservación de suscripciones, pagos y datos de uso.
         content: 'La imagen de referencia, como mucho una hora. Los datos de la suscripción y del uso diario, mientras la suscripción exista y durante un tiempo razonable después para atender reclamos. Los datos de los pagos, el tiempo que exijan las obligaciones contables y tributarias.'
       },
-      section8: {
+      section9: {
         title: 'Tus derechos',
         // TODO(legal): revisar el procedimiento conforme a la Ley N.º 29733 de Protección de Datos Personales (Perú) y otras leyes aplicables.
         content: 'Puedes pedir acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso escribiendo a {privacy} con tu código de suscripción. Si borras tus datos, la suscripción deja de funcionar.'
       },
-      section9: {
+      section10: {
         title: 'Menores de edad',
         // TODO(legal): definir la edad mínima y el consentimiento de padres o tutores.
         content: 'El contenido es apto para todo público, pero el pago debe hacerlo una persona mayor de edad o con permiso de sus padres o tutores.'
       },
-      section10: {
+      section11: {
         title: 'Cambios',
         content: 'Podemos actualizar esta política; la fecha de la última actualización aparece arriba. Si los cambios son importantes, lo avisaremos en la app.'
       }

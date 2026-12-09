@@ -20,7 +20,7 @@ const { t } = useI18n();
         :class="selected === plan.id ? 'border-primary bg-primary/10 shadow-lg shadow-primary/20' : 'border-white/10 bg-background-elevated hover:border-primary/40'"
         :data-plan="plan.id"
       >
-        <input v-model="selected" type="radio" name="plan" :value="plan.id" class="sr-only" />
+        <input data-clarity-mask="True" v-model="selected" type="radio" name="plan" :value="plan.id" class="sr-only" />
         <CheckCircleIcon v-if="selected === plan.id" class="absolute top-4 right-4 h-6 w-6 text-primary" aria-hidden="true" />
         <p class="text-text-secondary text-sm font-semibold uppercase tracking-wide">{{ t(`subscription.planNames.${plan.id}`) }}</p>
         <p class="mt-2 flex items-baseline gap-1">

@@ -81,13 +81,13 @@ const inputClass =
 
         <div>
           <label for="approve-txn" class="block text-sm font-semibold text-text-primary mb-1">{{ t('admin.approve.txnLabel') }} *</label>
-          <input id="approve-txn" v-model="form.paypalTxnId" :class="inputClass" class="font-mono uppercase" autocomplete="off" maxlength="64" required :aria-invalid="!!errors.paypalTxnId" aria-describedby="approve-txn-error" data-autofocus />
+          <input data-clarity-mask="True" id="approve-txn" v-model="form.paypalTxnId" :class="inputClass" class="font-mono uppercase" autocomplete="off" maxlength="64" required :aria-invalid="!!errors.paypalTxnId" aria-describedby="approve-txn-error" data-autofocus />
           <p v-if="errors.paypalTxnId" id="approve-txn-error" class="text-error text-xs mt-1">{{ t(errors.paypalTxnId) }}</p>
         </div>
 
         <div>
           <label for="approve-amount" class="block text-sm font-semibold text-text-primary mb-1">{{ t('admin.approve.amountLabel') }} *</label>
-          <input id="approve-amount" v-model="form.amountReceivedUsd" :class="inputClass" inputmode="decimal" autocomplete="off" required :aria-invalid="!!errors.amountReceivedUsd" aria-describedby="approve-amount-error" />
+          <input data-clarity-mask="True" id="approve-amount" v-model="form.amountReceivedUsd" :class="inputClass" inputmode="decimal" autocomplete="off" required :aria-invalid="!!errors.amountReceivedUsd" aria-describedby="approve-amount-error" />
           <p v-if="errors.amountReceivedUsd" id="approve-amount-error" class="text-error text-xs mt-1">{{ t(errors.amountReceivedUsd) }}</p>
         </div>
 
@@ -102,7 +102,7 @@ const inputClass =
 
         <div>
           <label for="approve-note" class="block text-sm font-semibold text-text-primary mb-1">{{ t('admin.noteLabel') }}</label>
-          <textarea id="approve-note" v-model="form.note" :class="inputClass" rows="2" maxlength="500"></textarea>
+          <textarea data-clarity-mask="True" id="approve-note" v-model="form.note" :class="inputClass" rows="2" maxlength="500"></textarea>
         </div>
 
         <p v-if="serverError" class="text-error text-sm" role="alert">{{ t(serverError) }}</p>

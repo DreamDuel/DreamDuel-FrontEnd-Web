@@ -38,7 +38,7 @@ async function submit() {
     <p class="text-text-secondary text-sm">{{ t('admin.login.text') }}</p>
     <div>
       <label for="admin-token" class="block text-text-primary font-semibold mb-2">{{ t('admin.login.tokenLabel') }}</label>
-      <input
+      <input data-clarity-mask="True"
         id="admin-token"
         v-model="token"
         type="password"

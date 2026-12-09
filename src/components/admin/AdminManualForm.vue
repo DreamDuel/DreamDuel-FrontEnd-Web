@@ -54,16 +54,16 @@ const inputClass = 'w-full px-3 py-2.5 bg-background-deep border border-white/10
       </div>
       <div>
         <label for="manual-days" class="block text-sm font-semibold text-text-primary mb-1">{{ t('admin.daysLabel') }}</label>
-        <input id="manual-days" v-model.number="form.days" type="number" min="1" max="365" :class="inputClass" :aria-invalid="!daysValid" aria-describedby="manual-days-error" />
+        <input data-clarity-mask="True" id="manual-days" v-model.number="form.days" type="number" min="1" max="365" :class="inputClass" :aria-invalid="!daysValid" aria-describedby="manual-days-error" />
         <p v-if="!daysValid" id="manual-days-error" class="text-error text-xs mt-1">{{ t('admin.daysInvalid') }}</p>
       </div>
       <div>
         <label for="manual-contact" class="block text-sm font-semibold text-text-primary mb-1">{{ t('admin.manual.contactLabel') }}</label>
-        <input id="manual-contact" v-model="form.contact" type="email" maxlength="254" :class="inputClass" />
+        <input data-clarity-mask="True" id="manual-contact" v-model="form.contact" type="email" maxlength="254" :class="inputClass" />
       </div>
       <div>
         <label for="manual-note" class="block text-sm font-semibold text-text-primary mb-1">{{ t('admin.noteLabel') }}</label>
-        <textarea id="manual-note" v-model="form.note" rows="2" maxlength="500" :class="inputClass"></textarea>
+        <textarea data-clarity-mask="True" id="manual-note" v-model="form.note" rows="2" maxlength="500" :class="inputClass"></textarea>
       </div>
       <p v-if="errorKey" class="text-error text-sm" role="alert">{{ t(errorKey) }}</p>
       <button type="submit" :disabled="busy || !daysValid" class="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-primary to-accent-teal disabled:opacity-60">

@@ -51,7 +51,7 @@ const onChange = (event: Event) => {
     </label>
 
     <div v-if="!previewUrl" class="relative">
-      <input
+      <input data-clarity-mask="True"
         :id="inputId"
         type="file"
         :accept="REFERENCE_IMAGE_TYPES.join(',')"
@@ -69,7 +69,7 @@ const onChange = (event: Event) => {
     </div>
 
     <div v-else class="relative">
-      <img :src="previewUrl" :alt="t('imageGenerator.referencePreviewAlt')" class="w-full max-h-96 object-contain rounded-xl bg-background-elevated" />
+      <img data-clarity-mask="True" :src="previewUrl" :alt="t('imageGenerator.referencePreviewAlt')" class="w-full max-h-96 object-contain rounded-xl bg-background-elevated" />
       <button
         type="button"
         :aria-label="t('imageGenerator.removeImage')"

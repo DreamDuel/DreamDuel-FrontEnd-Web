@@ -595,21 +595,26 @@ export default {
         content: 'Only with the providers we need to run: hosting for the website and the API, the image generation server provider, PayPal for payments and Microsoft Clarity to understand how the website is used (pages visited, clicks, browser type and IP address). Some of these providers are outside your country. We may also share data when the law requires it.'
       },
       section7: {
+        title: 'Analytics (Microsoft Clarity)',
+        // TODO(legal): confirm whether an analytics cookie notice or consent is required before loading Clarity.
+        content: 'We use Microsoft Clarity to understand how the website is used and improve it. Clarity collects the pages you visit, clicks, scrolling and mouse movements, the device and browser type, and an approximate location from your IP address, and uses them to build heatmaps and anonymous session recordings. All text fields (your description, your subscription code and your email) are masked and never sent, and so are your code, your descriptions and your images when they appear on screen. Clarity is not loaded in the admin panel. It uses Microsoft’s own cookies; Microsoft processes the data under its privacy statement.'
+      },
+      section8: {
         title: 'How long we keep it',
         // TODO(legal): define retention periods for subscriptions, payments and usage data.
         content: 'The reference image, one hour at most. Subscription and daily usage data, while the subscription exists and for a reasonable time afterwards to handle claims. Payment data, for as long as accounting and tax obligations require.'
       },
-      section8: {
+      section9: {
         title: 'Your rights',
         // TODO(legal): review the procedure under Peru’s Personal Data Protection Law No. 29733 and other applicable laws.
         content: 'You can ask to access, correct or delete your data, or object to its use, by writing to {privacy} with your subscription code. If you delete your data, the subscription stops working.'
       },
-      section9: {
+      section10: {
         title: 'Minors',
         // TODO(legal): define the minimum age and parental consent.
         content: 'The content is family friendly, but payment must be made by an adult or with the permission of a parent or guardian.'
       },
-      section10: {
+      section11: {
         title: 'Changes',
         content: 'We may update this policy; the date of the last update is shown above. If the changes are significant, we will announce them in the app.'
       }

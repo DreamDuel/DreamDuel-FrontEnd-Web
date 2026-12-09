@@ -22,7 +22,7 @@ const periodEnd = computed(() => (props.subscription.periodEnd ? formatDate(prop
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <p class="text-text-secondary text-sm mb-1">{{ t('account.codeLabel') }}</p>
-        <p class="font-mono text-2xl sm:text-3xl font-bold tracking-wider text-text-primary" data-testid="account-code">{{ shownCode }}</p>
+        <p class="font-mono text-2xl sm:text-3xl font-bold tracking-wider text-text-primary" data-clarity-mask="True" data-testid="account-code">{{ shownCode }}</p>
       </div>
       <StatusBadge :status="subscription.status" />
     </div>

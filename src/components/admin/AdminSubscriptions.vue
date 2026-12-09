@@ -62,7 +62,7 @@ const btn = 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colo
   <section :aria-label="t('admin.tabs.subscriptions')">
     <form class="flex flex-col sm:flex-row gap-2 mb-4" role="search" @submit.prevent="subs.search()">
       <label for="admin-q" class="sr-only">{{ t('admin.subs.searchLabel') }}</label>
-      <input id="admin-q" v-model="subs.query.value" type="search" :placeholder="t('admin.subs.searchLabel')" :class="inputClass" class="flex-1" maxlength="254" />
+      <input data-clarity-mask="True" id="admin-q" v-model="subs.query.value" type="search" :placeholder="t('admin.subs.searchLabel')" :class="inputClass" class="flex-1" maxlength="254" />
       <label for="admin-status" class="sr-only">{{ t('admin.subs.statusLabel') }}</label>
       <select id="admin-status" v-model="subs.status.value" :class="inputClass" @change="subs.search()">
         <option value="">{{ t('admin.subs.allStatuses') }}</option>
@@ -112,7 +112,7 @@ const btn = 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colo
     >
       <div v-if="pending?.action === 'extend'" class="mb-5">
         <label for="extend-days" class="block text-sm font-semibold text-text-primary mb-1">{{ t('admin.daysLabel') }}</label>
-        <input id="extend-days" v-model.number="days" type="number" min="1" max="365" :class="inputClass" class="w-full" :aria-invalid="!daysValid" />
+        <input data-clarity-mask="True" id="extend-days" v-model.number="days" type="number" min="1" max="365" :class="inputClass" class="w-full" :aria-invalid="!daysValid" />
         <p v-if="!daysValid" class="text-error text-xs mt-1">{{ t('admin.daysInvalid') }}</p>
       </div>
       <p v-if="actionError" class="text-error text-sm mb-4" role="alert">{{ t(actionError) }}</p>

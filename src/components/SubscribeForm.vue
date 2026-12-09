@@ -39,7 +39,7 @@ const submit = () => {
         {{ t('subscribe.emailLabel') }} <span class="text-text-secondary font-normal text-sm">({{ t('common.optional') }})</span>
       </label>
       <p :id="`${emailId}-hint`" class="text-text-secondary text-xs mb-2">{{ t('subscribe.emailHint') }}</p>
-      <input
+      <input data-clarity-mask="True"
         :id="emailId"
         v-model="contact"
         type="email"

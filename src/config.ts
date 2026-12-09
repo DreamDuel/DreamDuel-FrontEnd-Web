@@ -18,6 +18,9 @@ export const SUPPORT_EMAIL = 'support@dreamduel.com';
 /** Correo para temas de privacidad */
 export const PRIVACY_EMAIL = 'privacy@dreamduel.com';
 
+/** Proyecto de Microsoft Clarity (analítica; nunca se carga en /admin) */
+export const CLARITY_PROJECT_ID = 'w944dsdruo';
+
 /** Dispositivos por código. Refleja MAX_DEVICES del backend, que no lo expone en la API */
 export const MAX_DEVICES = 3;
 

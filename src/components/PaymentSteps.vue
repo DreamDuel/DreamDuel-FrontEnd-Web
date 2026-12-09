@@ -44,7 +44,7 @@ const numberClass =
     <!-- Código y monto -->
     <div class="text-center rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-accent-crimson/10 p-5 sm:p-6">
       <p class="text-text-secondary text-sm mb-2">{{ renewal ? t('payment.renewalCodeLabel') : t('payment.codeLabel') }}</p>
-      <p class="font-mono text-3xl sm:text-4xl font-bold tracking-wider text-text-primary break-all" data-testid="payment-code">{{ code }}</p>
+      <p class="font-mono text-3xl sm:text-4xl font-bold tracking-wider text-text-primary break-all" data-clarity-mask="True" data-testid="payment-code">{{ code }}</p>
       <div class="mt-3 flex justify-center">
         <CopyButton :text="code" :label="t('payment.copyCode')" />
       </div>

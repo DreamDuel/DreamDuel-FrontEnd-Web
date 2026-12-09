@@ -7,7 +7,7 @@ export const LEGAL_LAST_UPDATED = new Date(2026, 11, 9);
 /** Número de secciones de cada documento (legal.<doc>.section1..N en i18n) */
 export const LEGAL_DOCS = {
   terms: { sections: 11, email: SUPPORT_EMAIL },
-  privacy: { sections: 10, email: PRIVACY_EMAIL }
+  privacy: { sections: 11, email: PRIVACY_EMAIL }
 } as const;
 </script>
 

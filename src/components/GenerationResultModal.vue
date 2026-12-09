@@ -45,7 +45,7 @@ const { t } = useI18n();
 
         <div class="relative mb-3 sm:mb-4 rounded-xl sm:rounded-2xl overflow-hidden border-2 sm:border-4 border-white/5 shadow-2xl flex-shrink-0">
           <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent-crimson/5"></div>
-          <img :src="imageUrl" :alt="prompt" class="w-full h-auto max-h-[50vh] sm:max-h-[55vh] object-contain relative z-10" />
+          <img data-clarity-mask="True" :src="imageUrl" :alt="prompt" class="w-full h-auto max-h-[50vh] sm:max-h-[55vh] object-contain relative z-10" />
         </div>
 
         <div class="mb-6 p-5 bg-gradient-to-br from-background-elevated to-background-card rounded-xl border border-white/10 backdrop-blur-sm">
@@ -53,7 +53,7 @@ const { t } = useI18n();
             <div class="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></div>
             <p class="text-xs font-semibold text-primary-light uppercase tracking-wider">{{ t('imageGenerator.resultModal.promptUsed') }}</p>
           </div>
-          <p class="text-sm text-text-primary leading-relaxed break-words">{{ prompt }}</p>
+          <p class="text-sm text-text-primary leading-relaxed break-words" data-clarity-mask="True">{{ prompt }}</p>
         </div>
 
         <button

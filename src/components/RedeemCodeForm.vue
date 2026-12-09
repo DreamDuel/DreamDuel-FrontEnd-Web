@@ -42,7 +42,7 @@ async function submit() {
   <form class="space-y-4" novalidate @submit.prevent="submit">
     <div>
       <label :for="inputId" class="block text-text-primary font-semibold mb-2">{{ t('subscribe.haveCodeLabel') }}</label>
-      <input
+      <input data-clarity-mask="True"
         :id="inputId"
         :value="code"
         type="text"

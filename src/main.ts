@@ -4,8 +4,11 @@ import App from './App.vue';
 import router from './router';
 import i18n from './i18n';
 import { cleanupLegacyStorage } from './utils/storage';
+import { installClarity } from './utils/clarity';
 
 cleanupLegacyStorage();
+// Analítica fuera de /admin, solo en producción
+installClarity(router);
 
 createApp(App)
   .use(router)

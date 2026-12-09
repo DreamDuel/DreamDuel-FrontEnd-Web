@@ -30,7 +30,7 @@ const badgeClass =
         <span class="text-accent-crimson" aria-hidden="true">{{ t('imageGenerator.promptRequired') }}</span>
         <span :class="badgeClass">{{ t('imageGenerator.promptWarning') }}</span>
       </label>
-      <textarea
+      <textarea data-clarity-mask="True"
         :id="promptId"
         v-model="prompt"
         :placeholder="t('imageGenerator.promptPlaceholder')"
@@ -59,7 +59,7 @@ const badgeClass =
         {{ t('imageGenerator.negativePromptLabel') }}
         <span :class="badgeClass">{{ t('imageGenerator.negativePromptWarning') }}</span>
       </label>
-      <textarea
+      <textarea data-clarity-mask="True"
         :id="negativeId"
         v-model="negativePrompt"
         :placeholder="t('imageGenerator.negativePromptPlaceholder')"

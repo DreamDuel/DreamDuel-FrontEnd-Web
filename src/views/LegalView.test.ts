@@ -44,4 +44,14 @@ describe('LegalView', () => {
     expect(text).toContain('Las imágenes generadas no se guardan en nuestros servidores');
     expect(text).toContain(PRIVACY_EMAIL);
   });
+
+  it('la privacidad explica Clarity, qué recoge y que los campos de texto se enmascaran', async () => {
+    const { wrapper } = await mountWithApp(LegalView, { path: '/privacy', props: { doc: 'privacy' } });
+    const section = wrapper.findAll('section').find((s) => s.text().includes('Analítica (Microsoft Clarity)'))!;
+
+    expect(section.text()).toContain('páginas que visitas, los clics');
+    expect(section.text()).toContain('Todos los campos de texto');
+    expect(section.text()).toContain('se enmascaran');
+    expect(section.text()).toContain('no se carga en el panel de administración');
+  });
 });
