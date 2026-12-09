@@ -25,8 +25,9 @@ describe('locales', () => {
     for (const value of valuesOf(messages)) {
       expect(typeof value).toBe('string');
       expect(value.trim()).not.toBe('');
-      // La arroba inicia un mensaje enlazado y la barra vertical separa plurales
-      expect(value).not.toMatch(/[@|]/);
+      // La arroba inicia un mensaje enlazado y la barra vertical separa plurales.
+      // Se permiten como literal de vue-i18n: {'@'}
+      expect(value.replace(/\{'[^']*'\}/g, '')).not.toMatch(/[@|]/);
     }
   });
 });

@@ -4,22 +4,34 @@ export default {
   common: {
     back: 'Volver',
     error: 'Error',
-    close: 'Cerrar'
+    close: 'Cerrar',
+    cancel: 'Cancelar',
+    copy: 'Copiar',
+    copied: '¡Copiado!',
+    copyFailed: 'No se pudo copiar',
+    optional: 'opcional',
+    loading: 'Cargando...',
+    retry: 'Reintentar',
+    opensNewTab: '(se abre en una pestaña nueva)'
   },
   nav: {
     home: 'Inicio',
     images: 'Imágenes',
     gallery: 'Galería',
     gallerySubtitle: 'Inspírate con las mejores creaciones hechas en DreamDuel. Próximamente...',
-    settings: 'Configuración'
+    plan: 'Mi plan',
+    settings: 'Configuración',
+    main: 'Navegación principal',
+    skipToContent: 'Saltar al contenido'
   },
   home: {
     hero: {
       badge: 'Rápido • Fácil • Privado',
       heading1: 'Transforma tus ideas en',
       heading2: 'imágenes increíbles',
-      description: 'Describe lo que imaginas y nuestra inteligencia artificial lo convierte en una imagen única en segundos.',
-      ctaButton: 'Crear Imagen Ahora'
+      description: 'Describe lo que imaginas y nuestra inteligencia artificial lo convierte en una imagen única. Suscríbete y crea imágenes todos los días.',
+      ctaButton: 'Crear Imagen Ahora',
+      ctaSubscribe: 'Ver planes'
     },
     features: {
       feature1: {
@@ -27,17 +39,140 @@ export default {
         description: 'Escribe tu idea en cualquier idioma y obtén imágenes de alta calidad'
       },
       feature2: {
-        title: 'Súper Rápido',
-        description: 'Genera imágenes en segundos, no en minutos'
+        title: 'Crea Todos los Días',
+        description: 'Hasta {limit} imágenes al día con tu suscripción. Las que fallan no cuentan.',
+        descriptionNoLimit: 'Imágenes todos los días con tu suscripción. Las que fallan no cuentan.'
       },
       feature3: {
         title: 'Privacidad Total',
         description: 'No guardamos tus imágenes: las descargas directamente a tu dispositivo'
       }
+    },
+    plans: {
+      title: 'Planes',
+      subtitle: 'Una suscripción mensual, {limit} imágenes al día. Pagas por PayPal y sin renovación automática.',
+      subtitleNoLimit: 'Una suscripción mensual. Pagas por PayPal y sin renovación automática.',
+      failedFree: 'Las imágenes que fallan no cuentan',
+      noAutoRenew: 'Sin renovación automática',
+      cta: 'Suscribirme'
     }
   },
   subscription: {
-    codePlaceholder: 'DD-XXXX-XXXX'
+    codePlaceholder: 'DD-XXXX-XXXX',
+    perMonth: '/mes',
+    dailyImages: '{limit} imágenes al día',
+    periodDays: '{days} días por pago',
+    daysLeft: '{days} días restantes',
+    usageToday: 'Hoy: {used}/{limit}',
+    resetsAt: 'Se reinicia a las {time}',
+    usageLabel: 'Imágenes usadas hoy',
+    planNames: {
+      PE: 'Perú',
+      INTL: 'Internacional'
+    },
+    status: {
+      pending: 'En verificación',
+      active: 'Activa',
+      expired: 'Vencida',
+      rejected: 'Rechazada',
+      cancelled: 'Cancelada',
+      approved: 'Aprobado'
+    },
+    notification: {
+      title: '¡Tu suscripción de DreamDuel está activa!',
+      body: 'Ya puedes crear imágenes.'
+    },
+    panel: {
+      title: 'Tu suscripción',
+      noCodeText: 'Necesitas una suscripción activa para generar imágenes.',
+      subscribe: 'Suscríbete',
+      subscribeFrom: 'Suscríbete desde {price}/mes',
+      haveCode: 'Ya tengo un código',
+      loadError: 'No pudimos comprobar tu suscripción. Lo reintentaremos al volver a esta pestaña.',
+      pendingTitle: 'Tu pago está en verificación',
+      pendingText: 'Te avisaremos cuando se active.',
+      paymentLink: 'Ver instrucciones de pago',
+      activeTitle: 'Plan {plan}',
+      manage: 'Ver mi suscripción'
+    }
+  },
+  subscribe: {
+    title: 'Suscríbete a DreamDuel',
+    subtitle: 'Elige tu plan, recibe tu código y paga por PayPal.',
+    tabNew: 'Nueva suscripción',
+    tabCode: 'Ya tengo un código',
+    choosePlan: 'Elige tu plan',
+    chargedAs: 'Se cobra como {amount} USD en PayPal',
+    paypalManual: 'Pago por PayPal con verificación manual',
+    emailLabel: 'Tu email',
+    emailHint: 'Para avisarte cuando se active.',
+    emailPlaceholder: "tu{'@'}correo.com",
+    emailInvalid: 'Revisa el email: no parece válido.',
+    getCode: 'Obtener mi código',
+    creating: 'Creando tu código...',
+    haveCodeLabel: 'Tu código de suscripción',
+    haveCodeHint: 'Formato DD-XXXX-XXXX. Puedes pegarlo tal cual.',
+    verify: 'Verificar',
+    verifying: 'Verificando...'
+  },
+  payment: {
+    title: 'Completa tu pago',
+    subtitle: 'Sigue estos 3 pasos. Tu código es tu suscripción: guárdalo.',
+    codeLabel: 'Tu código de suscripción',
+    renewalCodeLabel: 'Renueva con el mismo código',
+    copyCode: 'Copiar código',
+    amountLabel: 'Monto a pagar:',
+    renewalAddsDays: 'Los días se suman a los que te quedan: no pierdes nada por renovar antes.',
+    step1Title: 'Copia tu código',
+    step1Text: 'Lo necesitas en el siguiente paso.',
+    step2Title: 'Paga {amount} en PayPal',
+    step2Before: 'Se abre PayPal en una pestaña nueva.',
+    step2Emphasis: 'Pega tu código en la nota del pago.',
+    payWithPaypal: 'Pagar en PayPal',
+    paypalUnavailable: 'El enlace de pago no está disponible ahora mismo. Escríbenos a soporte.',
+    step3Title: 'Espera la verificación',
+    step3Text: 'Revisamos cada pago a mano. Horario: {hours}. {wait}.',
+    goodsAndServicesTip: 'Consejo: si PayPal te pregunta el tipo de pago, elige "Bienes y servicios".',
+    waiting: 'Esperando verificación...',
+    waitingText: 'Puedes cerrar esta página: tu código queda guardado en este dispositivo.',
+    expiresAt: 'Si no pagas antes del {date}, tendrás que pedir un pago nuevo.',
+    notifyMe: 'Avisarme con una notificación',
+    notifyOn: 'Te enviaremos una notificación cuando se active.',
+    activatedTitle: '¡Tu suscripción está activa!',
+    renewedTitle: '¡Renovación confirmada!',
+    activatedText: 'Ya puedes crear imágenes.',
+    startCreating: 'Empezar a crear'
+  },
+  account: {
+    title: 'Mi suscripción',
+    summary: 'Resumen de la suscripción',
+    codeLabel: 'Código',
+    showCode: 'Mostrar',
+    hideCode: 'Ocultar',
+    plan: 'Plan',
+    expiresOn: 'Vence el',
+    expiredOn: 'Venció el',
+    daysLeft: 'Días restantes',
+    statusTitle: {
+      expired: 'Tu suscripción venció',
+      rejected: 'El pago fue rechazado',
+      cancelled: 'La suscripción fue cancelada'
+    },
+    statusText: {
+      expired: 'Renuévala con el mismo código para seguir creando.',
+      rejected: 'No pudimos validar tu pago. Obtén un código nuevo o escríbenos a soporte.',
+      cancelled: 'Este código ya no se puede usar. Obtén un código nuevo o escríbenos a soporte.'
+    },
+    newCode: 'Obtener nuevo código',
+    contactSupport: 'Contactar a soporte',
+    renewTitle: 'Renovar',
+    renewText: 'Paga otra vez con el mismo código. Los días se suman a los que te quedan.',
+    renew: 'Renovar',
+    renewalPending: 'Renovación pendiente de pago',
+    forget: 'Olvidar código en este dispositivo',
+    forgetTitle: '¿Olvidar el código?',
+    forgetText: 'Se borrará de este dispositivo, pero la suscripción sigue existiendo. Guárdalo antes si lo vas a necesitar.',
+    forgetConfirm: 'Olvidar código'
   },
   imageGenerator: {
     title: 'Generador de Imágenes IA',
@@ -57,14 +192,15 @@ export default {
     generateButton: 'Generar Imagen',
     generating: 'Generando Imagen...',
     retry: 'Reintentar',
-    codeLabel: 'Tu código de suscripción',
+    needsActive: 'Necesitas una suscripción activa para generar.',
     helpButton: 'AYUDA',
     helpModalTitle: 'Cómo usar el Generador',
-    helpStep1: '1. Sube una imagen de referencia si quieres guiar a la IA (opcional).',
-    helpStep2: '2. Describe detalladamente lo que deseas en el Prompt (cualquier idioma).',
-    helpStep3: '3. Escribe lo que NO quieres ver en el Negative Prompt.',
-    helpStep4: '4. Necesitas una suscripción activa: tu código DD-XXXX-XXXX.',
-    helpStep5: '5. Presiona Generar y espera la magia.',
+    helpStep1: '1. Suscríbete desde Mi plan: elige tu plan y recibe tu código DD-XXXX-XXXX.',
+    helpStep2: '2. Paga por PayPal con tu código en la nota. Cuando verifiquemos el pago, tu suscripción queda activa {days} días.',
+    helpStep3: '3. Sube una imagen de referencia si quieres guiar a la IA (opcional).',
+    helpStep4: '4. Describe lo que deseas en el Prompt (cualquier idioma) y lo que NO quieres ver en el Negative Prompt.',
+    helpStep5: '5. Presiona Generar. Tienes {limit} imágenes al día y las que fallan no cuentan.',
+    helpStep6: '6. Descarga tu imagen: no la guardamos.',
     quotaNotice: 'Solo cuentan las imágenes que se generan correctamente.',
     uploadClick: 'Haz clic para subir una imagen',
     maxSize: 'PNG, JPG o WEBP (máx. 5 MB)',
@@ -78,7 +214,12 @@ export default {
       warningTitle: '¡No olvides descargar tu imagen!',
       warningText: 'La imagen solo estará disponible en esta ventana. Descárgala ahora para conservarla.'
     },
-    helpModalClose: '¡Entendido!'
+    helpModalClose: '¡Entendido!',
+    errors: {
+      dailyLimit: 'Alcanzaste tus {limit} imágenes de hoy; se reinicia a las {time}.',
+      dailyLimitNoCount: 'Alcanzaste el límite de imágenes de hoy; se reinicia a las {time}.',
+      deviceLimit: 'Este código ya se usa en {max} dispositivos, el máximo permitido. Si necesitas liberar alguno, escríbenos a {email}.'
+    }
   },
   errors: {
     GENERIC: 'Algo salió mal. Inténtalo de nuevo en un momento.',
@@ -129,6 +270,12 @@ export default {
       terms: 'Términos y Condiciones',
       privacy: 'Política de Privacidad',
       about: 'Sobre DreamDuel'
+    },
+    subscription: {
+      title: 'Suscripción',
+      manage: 'Mi suscripción',
+      subscribe: 'Suscribirme',
+      forgotten: 'Código olvidado en este dispositivo'
     }
   },
   legal: {

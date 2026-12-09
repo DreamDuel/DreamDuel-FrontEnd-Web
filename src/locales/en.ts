@@ -3,22 +3,34 @@ export default {
   common: {
     back: 'Back',
     error: 'Error',
-    close: 'Close'
+    close: 'Close',
+    cancel: 'Cancel',
+    copy: 'Copy',
+    copied: 'Copied!',
+    copyFailed: 'Could not copy',
+    optional: 'optional',
+    loading: 'Loading...',
+    retry: 'Try again',
+    opensNewTab: '(opens in a new tab)'
   },
   nav: {
     home: 'Home',
     images: 'Images',
     gallery: 'Gallery',
     gallerySubtitle: 'Get inspired by the best creations made in DreamDuel. Coming soon...',
-    settings: 'Settings'
+    plan: 'My plan',
+    settings: 'Settings',
+    main: 'Main navigation',
+    skipToContent: 'Skip to content'
   },
   home: {
     hero: {
       badge: 'Fast • Easy • Private',
       heading1: 'Transform your ideas into',
       heading2: 'amazing images',
-      description: 'Describe what you imagine and our artificial intelligence turns it into a unique image in seconds.',
-      ctaButton: 'Create Image Now'
+      description: 'Describe what you imagine and our artificial intelligence turns it into a unique image. Subscribe and create images every day.',
+      ctaButton: 'Create Image Now',
+      ctaSubscribe: 'See plans'
     },
     features: {
       feature1: {
@@ -26,17 +38,140 @@ export default {
         description: 'Write your idea in any language and get high-quality images'
       },
       feature2: {
-        title: 'Super Fast',
-        description: 'Generate images in seconds, not minutes'
+        title: 'Create Every Day',
+        description: 'Up to {limit} images a day with your subscription. Failed ones don’t count.',
+        descriptionNoLimit: 'Images every day with your subscription. Failed ones don’t count.'
       },
       feature3: {
         title: 'Total Privacy',
         description: 'We don’t keep your images: you download them straight to your device'
       }
+    },
+    plans: {
+      title: 'Plans',
+      subtitle: 'One monthly subscription, {limit} images a day. You pay with PayPal and it never renews automatically.',
+      subtitleNoLimit: 'One monthly subscription. You pay with PayPal and it never renews automatically.',
+      failedFree: 'Failed images don’t count',
+      noAutoRenew: 'No automatic renewal',
+      cta: 'Subscribe'
     }
   },
   subscription: {
-    codePlaceholder: 'DD-XXXX-XXXX'
+    codePlaceholder: 'DD-XXXX-XXXX',
+    perMonth: '/month',
+    dailyImages: '{limit} images a day',
+    periodDays: '{days} days per payment',
+    daysLeft: '{days} days left',
+    usageToday: 'Today: {used}/{limit}',
+    resetsAt: 'Resets at {time}',
+    usageLabel: 'Images used today',
+    planNames: {
+      PE: 'Peru',
+      INTL: 'International'
+    },
+    status: {
+      pending: 'Being verified',
+      active: 'Active',
+      expired: 'Expired',
+      rejected: 'Rejected',
+      cancelled: 'Cancelled',
+      approved: 'Approved'
+    },
+    notification: {
+      title: 'Your DreamDuel subscription is active!',
+      body: 'You can start creating images now.'
+    },
+    panel: {
+      title: 'Your subscription',
+      noCodeText: 'You need an active subscription to generate images.',
+      subscribe: 'Subscribe',
+      subscribeFrom: 'Subscribe from {price}/month',
+      haveCode: 'I already have a code',
+      loadError: 'We couldn’t check your subscription. We’ll try again when you come back to this tab.',
+      pendingTitle: 'Your payment is being verified',
+      pendingText: 'We’ll let you know when it’s active.',
+      paymentLink: 'See payment instructions',
+      activeTitle: '{plan} plan',
+      manage: 'View my subscription'
+    }
+  },
+  subscribe: {
+    title: 'Subscribe to DreamDuel',
+    subtitle: 'Choose your plan, get your code and pay with PayPal.',
+    tabNew: 'New subscription',
+    tabCode: 'I already have a code',
+    choosePlan: 'Choose your plan',
+    chargedAs: 'Charged as {amount} USD on PayPal',
+    paypalManual: 'PayPal payment, verified by hand',
+    emailLabel: 'Your email',
+    emailHint: 'So we can tell you when it’s active.',
+    emailPlaceholder: "you{'@'}email.com",
+    emailInvalid: 'Check the email: it doesn’t look valid.',
+    getCode: 'Get my code',
+    creating: 'Creating your code...',
+    haveCodeLabel: 'Your subscription code',
+    haveCodeHint: 'Format DD-XXXX-XXXX. You can paste it as is.',
+    verify: 'Verify',
+    verifying: 'Verifying...'
+  },
+  payment: {
+    title: 'Complete your payment',
+    subtitle: 'Follow these 3 steps. Your code is your subscription: keep it safe.',
+    codeLabel: 'Your subscription code',
+    renewalCodeLabel: 'Renew with the same code',
+    copyCode: 'Copy code',
+    amountLabel: 'Amount to pay:',
+    renewalAddsDays: 'The days are added to the ones you have left: renewing early costs you nothing.',
+    step1Title: 'Copy your code',
+    step1Text: 'You’ll need it in the next step.',
+    step2Title: 'Pay {amount} on PayPal',
+    step2Before: 'PayPal opens in a new tab.',
+    step2Emphasis: 'Paste your code in the payment note.',
+    payWithPaypal: 'Pay on PayPal',
+    paypalUnavailable: 'The payment link is not available right now. Please contact support.',
+    step3Title: 'Wait for verification',
+    step3Text: 'We check every payment by hand. Hours: {hours}. {wait}.',
+    goodsAndServicesTip: 'Tip: if PayPal asks for the payment type, choose "Goods and services".',
+    waiting: 'Waiting for verification...',
+    waitingText: 'You can close this page: your code stays saved on this device.',
+    expiresAt: 'If you don’t pay before {date}, you’ll need to request a new payment.',
+    notifyMe: 'Notify me',
+    notifyOn: 'We’ll send you a notification when it’s active.',
+    activatedTitle: 'Your subscription is active!',
+    renewedTitle: 'Renewal confirmed!',
+    activatedText: 'You can start creating images now.',
+    startCreating: 'Start creating'
+  },
+  account: {
+    title: 'My subscription',
+    summary: 'Subscription summary',
+    codeLabel: 'Code',
+    showCode: 'Show',
+    hideCode: 'Hide',
+    plan: 'Plan',
+    expiresOn: 'Expires on',
+    expiredOn: 'Expired on',
+    daysLeft: 'Days left',
+    statusTitle: {
+      expired: 'Your subscription expired',
+      rejected: 'The payment was rejected',
+      cancelled: 'The subscription was cancelled'
+    },
+    statusText: {
+      expired: 'Renew it with the same code to keep creating.',
+      rejected: 'We couldn’t validate your payment. Get a new code or contact support.',
+      cancelled: 'This code can no longer be used. Get a new code or contact support.'
+    },
+    newCode: 'Get a new code',
+    contactSupport: 'Contact support',
+    renewTitle: 'Renew',
+    renewText: 'Pay again with the same code. The days are added to the ones you have left.',
+    renew: 'Renew',
+    renewalPending: 'Renewal waiting for payment',
+    forget: 'Forget code on this device',
+    forgetTitle: 'Forget the code?',
+    forgetText: 'It will be removed from this device, but the subscription still exists. Save it first if you’ll need it.',
+    forgetConfirm: 'Forget code'
   },
   imageGenerator: {
     title: 'AI Image Generator',
@@ -56,14 +191,15 @@ export default {
     generateButton: 'Generate Image',
     generating: 'Generating Image...',
     retry: 'Try again',
-    codeLabel: 'Your subscription code',
+    needsActive: 'You need an active subscription to generate.',
     helpButton: 'HELP',
     helpModalTitle: 'How to use the Generator',
-    helpStep1: '1. Upload an optional reference image to base the result on.',
-    helpStep2: '2. Describe your image in the Prompt (any language).',
-    helpStep3: '3. Describe what you DON’T want in the Negative Prompt.',
-    helpStep4: '4. You need an active subscription: your DD-XXXX-XXXX code.',
-    helpStep5: '5. Click Generate and wait for the magic.',
+    helpStep1: '1. Subscribe from My plan: choose your plan and get your DD-XXXX-XXXX code.',
+    helpStep2: '2. Pay with PayPal with your code in the note. Once we verify the payment, your subscription is active for {days} days.',
+    helpStep3: '3. Upload an optional reference image to guide the AI.',
+    helpStep4: '4. Describe what you want in the Prompt (any language) and what you DON’T want in the Negative Prompt.',
+    helpStep5: '5. Click Generate. You have {limit} images a day and failed ones don’t count.',
+    helpStep6: '6. Download your image: we don’t keep it.',
     quotaNotice: 'Only images that are generated successfully count.',
     uploadClick: 'Click to upload an image',
     maxSize: 'PNG, JPG or WEBP (max. 5 MB)',
@@ -77,7 +213,12 @@ export default {
       warningTitle: 'Don’t forget to download your image!',
       warningText: 'The image will only be available in this window. Download it now to keep it.'
     },
-    helpModalClose: 'Got it!'
+    helpModalClose: 'Got it!',
+    errors: {
+      dailyLimit: 'You used your {limit} images for today; it resets at {time}.',
+      dailyLimitNoCount: 'You reached today’s image limit; it resets at {time}.',
+      deviceLimit: 'This code is already used on {max} devices, the maximum allowed. If you need to free one up, write to us at {email}.'
+    }
   },
   errors: {
     GENERIC: 'Something went wrong. Please try again in a moment.',
@@ -128,6 +269,12 @@ export default {
       terms: 'Terms and Conditions',
       privacy: 'Privacy Policy',
       about: 'About DreamDuel'
+    },
+    subscription: {
+      title: 'Subscription',
+      manage: 'My subscription',
+      subscribe: 'Subscribe',
+      forgotten: 'Code forgotten on this device'
     }
   },
   legal: {
