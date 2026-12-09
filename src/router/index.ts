@@ -1,4 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { useSubscription } from '@/composables/useSubscription';
+
+const hasSubscriptionCode = () => useSubscription().hasCode.value;
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -16,6 +19,19 @@ const router = createRouter({
       path: '/images',
       name: 'images',
       component: () => import('@/views/ImageGeneratorView.vue')
+    },
+    {
+      path: '/subscribe',
+      name: 'subscribe',
+      component: () => import('@/views/SubscribeView.vue'),
+      // Con un código ya guardado, lo que toca es ver la suscripción
+      beforeEnter: () => (hasSubscriptionCode() ? { name: 'account' } : true)
+    },
+    {
+      path: '/account',
+      name: 'account',
+      component: () => import('@/views/AccountView.vue'),
+      beforeEnter: () => (hasSubscriptionCode() ? true : { name: 'subscribe' })
     },
     {
       path: '/gallery',
