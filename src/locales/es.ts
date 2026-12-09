@@ -262,6 +262,23 @@ export default {
     negativePromptTip: '💡 Escribe en inglés lo que no quieres ver, separado por comas.',
     generateButton: 'Generar Imagen',
     generating: 'Generando Imagen...',
+    progress: {
+      m1: 'Despertando el servidor de imágenes. La primera imagen puede tardar de 1 a 3 minutos.',
+      m2: 'Leyendo tu descripción…',
+      m3: 'Mezclando colores, luces y formas…',
+      m4: 'Dando los últimos detalles…',
+      m5: 'Sigue en marcha. No cierres esta pestaña.',
+      m6: 'Casi listo. Gracias por la paciencia.'
+    },
+    lastResult: {
+      button: 'Ver mi última imagen'
+    },
+    closeConfirm: {
+      title: '¿Cerrar sin descargar?',
+      text: 'No guardamos tus imágenes en nuestros servidores. Si cierras sin descargarla, solo podrás volver a verla desde este navegador con "Ver mi última imagen", hasta que generes otra.',
+      confirm: 'Cerrar sin descargar',
+      cancel: 'Seguir viéndola'
+    },
     retry: 'Reintentar',
     needsActive: 'Necesitas una suscripción activa para generar.',
     helpButton: 'AYUDA',

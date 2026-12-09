@@ -7,14 +7,15 @@ import ReferenceImageUpload from '@/components/ReferenceImageUpload.vue';
 import PromptFields from '@/components/PromptFields.vue';
 import SubscriptionPanel from '@/components/SubscriptionPanel.vue';
 import GenerateButton from '@/components/GenerateButton.vue';
-import GenerationResultModal from '@/components/GenerationResultModal.vue';
+import GenerationProgress from '@/components/GenerationProgress.vue';
+import ResultViewer from '@/components/ResultViewer.vue';
 import GeneratorHelpModal from '@/components/GeneratorHelpModal.vue';
 import ErrorDialog from '@/components/ErrorDialog.vue';
+import { useBeforeUnload } from '@/composables/useBeforeUnload';
 import { useImageGeneration } from '@/composables/useImageGeneration';
 import { usePlans } from '@/composables/usePlans';
 import { useSubscription } from '@/composables/useSubscription';
 import { ApiError } from '@/services/api';
-import { downloadImage } from '@/services/generation';
 import { SUBSCRIPTION_STATE_ERRORS, generationErrorMessage } from '@/utils/generationErrors';
 
 const { t, locale } = useI18n();
@@ -34,6 +35,7 @@ const generator = useImageGeneration({
 });
 const { prompt, negativePrompt, referenceFile, isGenerating, error, result } = generator;
 generator.loadFromQuery(route.query);
+useBeforeUnload(isGenerating);
 
 const showHelp = ref(false);
 const canGenerate = computed(
@@ -72,8 +74,10 @@ const retry = () => {
         <SubscriptionPanel />
 
         <GenerateButton :disabled="!canGenerate" :generating="isGenerating" :hint="disabledHint" @generate="generator.generate()" />
+        <GenerationProgress v-if="isGenerating" />
 
         <p class="mt-3 text-center text-xs sm:text-sm text-text-secondary">{{ t('imageGenerator.quotaNotice') }}</p>
+        <ResultViewer :result="result" :generating="isGenerating" @closed="generator.reset()" />
 
         <div class="flex justify-center mt-3 mb-1">
           <button
@@ -88,13 +92,6 @@ const retry = () => {
       </div>
     </div>
 
-    <GenerationResultModal
-      :open="!!result"
-      :image-url="result?.imageUrl ?? ''"
-      :prompt="result?.prompt ?? ''"
-      @download="result && downloadImage(result.imageUrl)"
-      @close="generator.reset()"
-    />
     <ErrorDialog :open="!!error" :message="errorMessage" :action-label="retryLabel" @close="generator.clearError()" @action="retry" />
     <GeneratorHelpModal :open="showHelp" @close="showHelp = false" />
   </div>

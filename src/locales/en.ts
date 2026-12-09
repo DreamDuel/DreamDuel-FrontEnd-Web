@@ -261,6 +261,23 @@ export default {
     negativePromptTip: '💡 Write what you don’t want to see in English, separated by commas.',
     generateButton: 'Generate Image',
     generating: 'Generating Image...',
+    progress: {
+      m1: 'Waking up the image server. The first image can take 1 to 3 minutes.',
+      m2: 'Reading your description…',
+      m3: 'Mixing colors, lights and shapes…',
+      m4: 'Adding the finishing touches…',
+      m5: 'Still working. Don’t close this tab.',
+      m6: 'Almost there. Thanks for your patience.'
+    },
+    lastResult: {
+      button: 'See my last image'
+    },
+    closeConfirm: {
+      title: 'Close without downloading?',
+      text: 'We don’t keep your images on our servers. If you close without downloading it, you can only see it again from this browser with "See my last image", until you generate another one.',
+      confirm: 'Close without downloading',
+      cancel: 'Keep viewing'
+    },
     retry: 'Try again',
     needsActive: 'You need an active subscription to generate.',
     helpButton: 'HELP',
