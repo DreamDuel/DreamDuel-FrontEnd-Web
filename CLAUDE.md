@@ -25,7 +25,8 @@ Antes de dar algo por terminado: lint, type-check, test y build en verde.
 - **Capas:** las vistas (`src/views`) solo componen. La lógica y el estado van en composables (`src/composables`) y la UI reutilizable en `src/components`. Una vista no debería pasar de ~150 líneas.
 - **Modales:** usa siempre `BaseModal` (focus-trap, Escape, aria y bloqueo de scroll).
 - **Precios:** salen siempre de `GET /api/plans`. Nunca escribas montos a mano.
-- **Almacenamiento:** usa `readStorage`/`writeStorage` (`src/utils/storage.ts`). Las claves nuevas llevan versión (`dreamduel_<cosa>_v1`). El token de admin va solo en `sessionStorage`.
+- **Almacenamiento:** usa `readStorage`/`writeStorage` (`src/utils/storage.ts`). Las claves nuevas llevan versión (`dreamduel_<cosa>_v1`). El token de admin va solo en `sessionStorage`. La última imagen generada va en IndexedDB a través de `src/utils/lastResultStore.ts`.
+- **Galería:** los ejemplos viven en `src/data/gallery.ts` (títulos y `alt` en i18n) y sus imágenes en `public/gallery/<id>.webp`. Solo contenido apto para todo público.
 - **Estilo visual:** tema oscuro con los colores de `tailwind.config.js` (`primary`, `accent-crimson`, `accent-teal`), los gradientes existentes y la navegación inferior en móvil. Para texto secundario usa `text-text-secondary` (cumple contraste AA); `text-text-tertiary` solo para placeholders o decoración.
 - **Accesibilidad:** cada input con su `<label for>`, foco visible y todo usable con teclado.
 - **Tests:** Vitest + @vue/test-utils, junto al archivo que prueban (`*.test.ts`). Los tests de locales viven fuera de `src/locales/` porque el plugin de i18n trata todo lo de esa carpeta como mensajes.
