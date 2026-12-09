@@ -1,3 +1,5 @@
+// Mensajes en español. en.ts debe tener exactamente las mismas claves (lo comprueba un test).
+// Evita los caracteres especiales de vue-i18n en los textos: arroba, barra vertical y llaves sueltas.
 export default {
   common: {
     back: 'Volver',
@@ -34,6 +36,9 @@ export default {
       }
     }
   },
+  subscription: {
+    codePlaceholder: 'DD-XXXX-XXXX'
+  },
   imageGenerator: {
     title: 'Generador de Imágenes IA',
     subtitle: 'Crea imágenes únicas con inteligencia artificial',
@@ -44,26 +49,27 @@ export default {
     promptWarning: 'CUALQUIER IDIOMA. LO MEJORAMOS AUTOMÁTICAMENTE.',
     promptPlaceholder: 'Ejemplo: una mujer con cabello largo y rizado, sonriendo, en un jardín con flores...',
     promptTip: '💡 Describe tu imagen en cualquier idioma. Lo mejoraremos automáticamente.',
+    charCount: '{count}/{max}',
     negativePromptLabel: 'Negative Prompt (Qué evitar)',
     negativePromptWarning: 'SIN DEJAR ESTE ESPACIO EN BLANCO (SOLO EN INGLÉS)',
     negativePromptPlaceholder: 'Ejemplo: borroso, baja calidad, distorsionado, mal dibujado...',
     negativePromptTip: '💡 Escribe en inglés lo que no quieres ver, separado por comas.',
     generateButton: 'Generar Imagen',
     generating: 'Generando Imagen...',
-    licenseTitle: 'Tu Crédito',
-    licenseButton: '🛒 Consigue tu crédito aquí',
-    licensePlaceholder: 'Ingresa tu crédito de Gumroad...',
+    retry: 'Reintentar',
+    codeLabel: 'Tu código de suscripción',
     helpButton: 'AYUDA',
     helpModalTitle: 'Cómo usar el Generador',
     helpStep1: '1. Sube una imagen de referencia si quieres guiar a la IA (opcional).',
     helpStep2: '2. Describe detalladamente lo que deseas en el Prompt (cualquier idioma).',
     helpStep3: '3. Escribe lo que NO quieres ver en el Negative Prompt.',
-    helpStep4: '4. Introduce tu crédito (clave de Gumroad). Debes conseguirlo pagando a través de Gumroad para poder generar.',
+    helpStep4: '4. Necesitas una suscripción activa: tu código DD-XXXX-XXXX.',
     helpStep5: '5. Presiona Generar y espera la magia.',
-    creditRefundNotice: '🔐 Por cada error técnico de nuestra parte, se te devolverá un crédito automáticamente.',
-    uploadClick: 'Haz click para subir una imagen',
-    maxSize: 'PNG, JPG (máx. 5MB)',
+    quotaNotice: 'Solo cuentan las imágenes que se generan correctamente.',
+    uploadClick: 'Haz clic para subir una imagen',
+    maxSize: 'PNG, JPG o WEBP (máx. 5 MB)',
     removeImage: 'Quitar imagen',
+    referencePreviewAlt: 'Vista previa de la imagen de referencia',
     resultModal: {
       title: '¡Imagen Generada!',
       subtitle: 'Tu creación está lista para descargar',
@@ -72,16 +78,43 @@ export default {
       warningTitle: '¡No olvides descargar tu imagen!',
       warningText: 'La imagen solo estará disponible en esta ventana. Descárgala ahora para conservarla.'
     },
-    helpModalClose: '¡Entendido!',
-    errors: {
-      licenseRequired: 'Por favor, ingresa tu crédito de Gumroad antes de generar.',
-      license: 'Tu clave de licencia es inválida o se han acabado tus créditos. Por favor, compra uno nuevo.',
-      invalidFile: 'Por favor selecciona un archivo de imagen válido.',
-      fileTooLarge: 'La imagen es demasiado grande. Tamaño máximo: 5MB.',
-      upload: 'Error al subir la imagen. Inténtalo de nuevo.',
-      generate: 'Error al generar la imagen. Inténtalo de nuevo.',
-      download: 'Error al descargar la imagen.'
-    }
+    helpModalClose: '¡Entendido!'
+  },
+  errors: {
+    GENERIC: 'Algo salió mal. Inténtalo de nuevo en un momento.',
+    VALIDATION_ERROR: 'Algunos datos no son válidos. Revísalos e inténtalo de nuevo.',
+    CONTENT_NOT_ALLOWED: 'Ese contenido no está permitido: DreamDuel es apto para todo público. No se descontó nada de tu cupo.',
+    INVALID_CODE: 'El código debe tener el formato DD-XXXX-XXXX.',
+    SUBSCRIPTION_NOT_FOUND: 'No encontramos ninguna suscripción con ese código.',
+    PAYMENT_PENDING: 'Tu pago todavía está en verificación. Te avisaremos cuando se active.',
+    SUBSCRIPTION_EXPIRED: 'Tu suscripción venció. Renuévala para seguir creando.',
+    SUBSCRIPTION_INVALID: 'Esta suscripción ya no es válida. Obtén un código nuevo o escríbenos.',
+    DEVICE_LIMIT: 'Este código ya se usa en el máximo de dispositivos permitidos. Escríbenos a soporte si necesitas liberar alguno.',
+    PAYMENTS_NOT_CONFIGURED: 'Los pagos no están disponibles en este momento. Inténtalo más tarde.',
+    DAILY_LIMIT_REACHED: 'Alcanzaste el límite de imágenes de hoy. Vuelve mañana.',
+    TOO_MANY_CONCURRENT: 'Ya tienes una generación en curso. Espera a que termine antes de empezar otra.',
+    GENERATION_FAILED: 'No se pudo generar la imagen. No se descontó de tu cupo.',
+    SERVICE_NOT_CONFIGURED: 'El generador no está disponible en este momento. Inténtalo más tarde.',
+    REFERENCE_IMAGE_NOT_FOUND: 'La imagen de referencia caducó. Súbela de nuevo.',
+    INVALID_UPLOAD_ID: 'La imagen de referencia no es válida. Súbela de nuevo.',
+    FILE_TOO_LARGE: 'La imagen es demasiado grande. Tamaño máximo: 5 MB.',
+    UNSUPPORTED_IMAGE: 'Solo se aceptan imágenes JPEG, PNG o WEBP.',
+    IMAGE_TOO_LARGE: 'La imagen tiene demasiados píxeles. Prueba con una más pequeña.',
+    EMPTY_FILE: 'El archivo está vacío.',
+    REQUEST_TOO_LARGE: 'La petición es demasiado grande.',
+    RATE_LIMITED: 'Demasiados intentos seguidos. Espera un momento y vuelve a probar.',
+    INTERNAL_ERROR: 'Hubo un error en el servidor. Inténtalo de nuevo en un momento.',
+    UNAUTHORIZED: 'Token de administración inválido o caducado.',
+    ADMIN_DISABLED: 'El panel de administración no está configurado en el servidor.',
+    PAYMENT_NOT_FOUND: 'Ese pago no existe.',
+    PAYMENT_NOT_PENDING: 'Ese pago ya no está pendiente.',
+    TXN_ALREADY_USED: 'Ese ID de transacción de PayPal ya se usó.',
+    AMOUNT_MISMATCH: 'El monto recibido es menor que el precio del plan. Cambia el plan o rechaza el pago.',
+    SUBSCRIPTION_INVALID_STATE: 'No se puede hacer eso con una suscripción en este estado.',
+    NETWORK_ERROR: 'No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.',
+    TIMEOUT: 'El servidor tardó demasiado en responder. Inténtalo de nuevo.',
+    ABORTED: 'La petición se canceló.',
+    INVALID_RESPONSE: 'El servidor envió una respuesta inesperada. Inténtalo de nuevo.'
   },
   settings: {
     title: 'Configuración',
@@ -109,11 +142,11 @@ export default {
       },
       section2: {
         title: 'Descripción del Servicio',
-        content: 'DreamDuel es un servicio de generación de imágenes mediante inteligencia artificial. Cada imagen generada consume un crédito, que se adquiere a través de Gumroad, y se descarga directamente. No almacenamos las imágenes generadas en nuestros servidores. Nos reservamos el derecho de modificar o discontinuar el servicio en cualquier momento.'
+        content: 'DreamDuel es un servicio de generación de imágenes mediante inteligencia artificial que funciona por suscripción. Las imágenes generadas se descargan directamente y no las almacenamos en nuestros servidores. Nos reservamos el derecho de modificar o discontinuar el servicio en cualquier momento.'
       },
       section3: {
-        title: 'Créditos y Clave de Licencia',
-        content: 'Tus créditos se entregan como una clave de licencia de Gumroad. Eres responsable de mantenerla en privado, ya que cualquier persona que la tenga podrá usar tus créditos. Si una generación falla por un error técnico de nuestra parte, el crédito se te devuelve automáticamente. Debes ser mayor de 13 años para usar este servicio.'
+        title: 'Suscripción y Código',
+        content: 'Tu suscripción se identifica con un código. Eres responsable de mantenerlo en privado, ya que cualquier persona que lo tenga podrá usar tu cupo. Si una generación falla, no cuenta para tu cupo. Debes ser mayor de 13 años para usar este servicio.'
       },
       section4: {
         title: 'Imágenes Generadas y Derechos',
@@ -121,7 +154,7 @@ export default {
       },
       section5: {
         title: 'Conducta Prohibida',
-        content: 'DreamDuel es un servicio apto para todo público. No debes usarlo para generar contenido ilegal, sexual o explícito, ofensivo, acosador, violento o que infrinja los derechos de terceros. Nos reservamos el derecho de invalidar las claves de licencia de quienes violen estos términos. El uso del servicio debe cumplir con todas las leyes aplicables.'
+        content: 'DreamDuel es un servicio apto para todo público. No debes usarlo para generar contenido ilegal, sexual o explícito, ofensivo, acosador, violento o que infrinja los derechos de terceros. Nos reservamos el derecho de cancelar las suscripciones de quienes violen estos términos. El uso del servicio debe cumplir con todas las leyes aplicables.'
       },
       section6: {
         title: 'Propiedad Intelectual',
@@ -136,11 +169,11 @@ export default {
       title: 'Política de Privacidad',
       section1: {
         title: 'Información que Recopilamos',
-        content: 'Los pagos se procesan a través de Gumroad, que recopila los datos de compra (como tu correo electrónico); nosotros solo recibimos tu clave de licencia para validar tus créditos. La imagen de referencia que subes se usa de forma temporal para generar tu imagen, y no almacenamos las imágenes generadas, ya que se descargan directamente a tu dispositivo. También recopilamos automáticamente información sobre tu uso del servicio, como dirección IP, tipo de navegador y páginas visitadas, mediante herramientas de analítica como Microsoft Clarity.'
+        content: 'Guardamos tu código de suscripción y su uso diario. La imagen de referencia que subes se usa de forma temporal para generar tu imagen, y no almacenamos las imágenes generadas, ya que se descargan directamente a tu dispositivo. También recopilamos automáticamente información sobre tu uso del servicio, como dirección IP, tipo de navegador y páginas visitadas, mediante herramientas de analítica como Microsoft Clarity.'
       },
       section2: {
         title: 'Uso de la Información',
-        content: 'Utilizamos tu información para proporcionar y mantener el servicio de generación de imágenes, validar tus créditos, mejorar nuestro servicio y proteger la seguridad de la plataforma. No utilizamos las imágenes que generas para ningún propósito, ya que no las almacenamos.'
+        content: 'Utilizamos tu información para proporcionar y mantener el servicio de generación de imágenes, validar tu suscripción, mejorar nuestro servicio y proteger la seguridad de la plataforma. No utilizamos las imágenes que generas para ningún propósito, ya que no las almacenamos.'
       },
       section3: {
         title: 'Compartir Información',

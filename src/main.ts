@@ -3,6 +3,9 @@ import './style.css';
 import App from './App.vue';
 import router from './router';
 import i18n from './i18n';
+import { cleanupLegacyStorage } from './utils/storage';
+
+cleanupLegacyStorage();
 
 createApp(App)
   .use(router)
