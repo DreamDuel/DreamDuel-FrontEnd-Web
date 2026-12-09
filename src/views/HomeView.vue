@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n';
 import { SparklesIcon, PhotoIcon, CalendarDaysIcon, CreditCardIcon } from '@heroicons/vue/24/outline';
 import PlansOverview from '@/components/PlansOverview.vue';
+import HomeInspiration from '@/components/gallery/HomeInspiration.vue';
 import { usePlans } from '@/composables/usePlans';
 
 const { t } = useI18n();
@@ -101,6 +102,7 @@ const { dailyLimit } = usePlans();
       </div>
     </section>
 
+    <HomeInspiration />
     <PlansOverview />
   </div>
 </template>

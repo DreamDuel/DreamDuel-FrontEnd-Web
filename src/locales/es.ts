@@ -18,7 +18,7 @@ export default {
     home: 'Inicio',
     images: 'Imágenes',
     gallery: 'Galería',
-    gallerySubtitle: 'Inspírate con las mejores creaciones hechas en DreamDuel. Próximamente...',
+    gallerySubtitle: 'Inspírate con ejemplos hechos en DreamDuel. Abre uno, copia su prompt o crea algo así.',
     plan: 'Mi plan',
     settings: 'Configuración',
     main: 'Navegación principal',
@@ -55,6 +55,77 @@ export default {
       failedFree: 'Las imágenes que fallan no cuentan',
       noAutoRenew: 'Sin renovación automática',
       cta: 'Suscribirme'
+    },
+    inspiration: {
+      title: 'Inspírate',
+      subtitle: 'Ideas listas para usar: abre un ejemplo y crea algo así con un clic.',
+      seeAll: 'Ver toda la galería'
+    }
+  },
+  gallery: {
+    filterLabel: 'Filtrar por categoría',
+    gridLabel: 'Ejemplos',
+    openItem: 'Ver {title}',
+    prompt: 'Prompt',
+    negativePrompt: 'Prompt negativo',
+    copyPrompt: 'Copiar prompt',
+    createLikeThis: 'Crear algo así',
+    categories: {
+      all: 'Todas',
+      portraits: 'Retratos',
+      landscapes: 'Paisajes',
+      creatures: 'Criaturas',
+      scenes: 'Escenas'
+    },
+    items: {
+      elvenArcher: {
+        title: 'Arquera élfica',
+        alt: 'Arquera élfica con capa verde esmeralda con capucha en un bosque con niebla al amanecer'
+      },
+      sorceress: {
+        title: 'Hechicera',
+        alt: 'Hechicera con túnica larga lanzando un hechizo violeta brillante'
+      },
+      steampunkInventor: {
+        title: 'Inventora steampunk',
+        alt: 'Inventora con gafas de latón y delantal de cuero en su taller lleno de artilugios'
+      },
+      skyIslands: {
+        title: 'Islas en el cielo',
+        alt: 'Islas flotantes con cascadas y un pequeño castillo al atardecer entre nubes'
+      },
+      desertTemple: {
+        title: 'Templo del desierto',
+        alt: 'Templo antiguo en el desierto bajo un cielo estrellado iluminado por la luna'
+      },
+      underwaterKingdom: {
+        title: 'Reino submarino',
+        alt: 'Reino bajo el mar con corales luminosos y un palacio de cristal'
+      },
+      babyDragon: {
+        title: 'Dragón bebé',
+        alt: 'Dragón bebé amigable acurrucado sobre libros antiguos en la biblioteca de un mago, a la luz de las velas'
+      },
+      whiteWolf: {
+        title: 'Lobo blanco',
+        alt: 'Lobo blanco en un bosque de pinos nevado bajo una aurora boreal'
+      },
+      phoenix: {
+        title: 'Fénix',
+        alt: 'Fénix gigante de plumas de fuego elevándose sobre un lago de montaña al amanecer'
+      },
+      knightsDuel: {
+        title: 'Duelo de caballeros',
+        alt: 'Dos caballeros con armadura en duelo sobre un acantilado al atardecer'
+      },
+      cyberSamurai: {
+        title: 'Samurái cyberpunk',
+        alt: 'Samurái con armadura completa bajo la lluvia en una calle con luces de neón moradas y rosas'
+      },
+      fantasyTavern: {
+        title: 'Taberna de fantasía',
+        alt: 'Interior acogedor de una taberna con aventureros alrededor de una chimenea'
+      }
     }
   },
   subscription: {

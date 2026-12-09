@@ -17,7 +17,7 @@ export default {
     home: 'Home',
     images: 'Images',
     gallery: 'Gallery',
-    gallerySubtitle: 'Get inspired by the best creations made in DreamDuel. Coming soon...',
+    gallerySubtitle: 'Get inspired by examples made with DreamDuel. Open one, copy its prompt or create something like it.',
     plan: 'My plan',
     settings: 'Settings',
     main: 'Main navigation',
@@ -54,6 +54,77 @@ export default {
       failedFree: 'Failed images don’t count',
       noAutoRenew: 'No automatic renewal',
       cta: 'Subscribe'
+    },
+    inspiration: {
+      title: 'Get inspired',
+      subtitle: 'Ready-to-use ideas: open an example and create something like it in one click.',
+      seeAll: 'See the whole gallery'
+    }
+  },
+  gallery: {
+    filterLabel: 'Filter by category',
+    gridLabel: 'Examples',
+    openItem: 'View {title}',
+    prompt: 'Prompt',
+    negativePrompt: 'Negative prompt',
+    copyPrompt: 'Copy prompt',
+    createLikeThis: 'Create something like this',
+    categories: {
+      all: 'All',
+      portraits: 'Portraits',
+      landscapes: 'Landscapes',
+      creatures: 'Creatures',
+      scenes: 'Scenes'
+    },
+    items: {
+      elvenArcher: {
+        title: 'Elven archer',
+        alt: 'Elven archer in an emerald hooded cloak in a misty forest at dawn'
+      },
+      sorceress: {
+        title: 'Sorceress',
+        alt: 'Sorceress in flowing long robes casting a glowing violet spell'
+      },
+      steampunkInventor: {
+        title: 'Steampunk inventor',
+        alt: 'Inventor with brass goggles and a leather apron in her workshop full of gadgets'
+      },
+      skyIslands: {
+        title: 'Sky islands',
+        alt: 'Floating islands with waterfalls and a small castle at golden hour among the clouds'
+      },
+      desertTemple: {
+        title: 'Desert temple',
+        alt: 'Ancient desert temple under a starry night sky lit by the moon'
+      },
+      underwaterKingdom: {
+        title: 'Underwater kingdom',
+        alt: 'Kingdom under the sea with glowing coral and a crystal palace'
+      },
+      babyDragon: {
+        title: 'Baby dragon',
+        alt: 'Friendly baby dragon curled on old books in a wizard’s library by candlelight'
+      },
+      whiteWolf: {
+        title: 'White wolf',
+        alt: 'White wolf in a snowy pine forest under the northern lights'
+      },
+      phoenix: {
+        title: 'Phoenix',
+        alt: 'Giant phoenix with fiery feathers rising over a mountain lake at sunrise'
+      },
+      knightsDuel: {
+        title: 'Knights’ duel',
+        alt: 'Two armored knights dueling on a cliff at sunset'
+      },
+      cyberSamurai: {
+        title: 'Cyber samurai',
+        alt: 'Samurai in full armor in the rain on a street with purple and pink neon lights'
+      },
+      fantasyTavern: {
+        title: 'Fantasy tavern',
+        alt: 'Cozy tavern interior with adventurers around a fireplace'
+      }
     }
   },
   subscription: {
