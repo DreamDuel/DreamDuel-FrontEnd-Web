@@ -1,13 +1,17 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { flushPromises } from '@vue/test-utils';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { nextTick } from 'vue';
+import { enableAutoUnmount, flushPromises } from '@vue/test-utils';
 import ImageGeneratorView from './ImageGeneratorView.vue';
+import { PROGRESS_INTERVAL_MS } from '@/components/GenerationProgress.vue';
 import { resetPlansStore } from '@/composables/usePlans';
 import { SUBSCRIPTION_STORAGE_KEY, resetSubscriptionStore, useSubscription } from '@/composables/useSubscription';
 import { ApiError } from '@/services/api';
-import { generateImage, uploadReferenceImage } from '@/services/generation';
+import { downloadImage, generateImage, uploadReferenceImage } from '@/services/generation';
 import { getPlans, getSubscription } from '@/services/subscriptions';
+import type { GenerateResponse } from '@/services/types';
 import { PLANS_RESPONSE, mountWithApp, subscriptionState } from '@/test/helpers';
 import { formatTime } from '@/utils/format';
+import { loadLastResult, saveLastResult } from '@/utils/lastResultStore';
 
 vi.mock('@/services/subscriptions', () => ({
   getPlans: vi.fn(),
@@ -20,8 +24,16 @@ vi.mock('@/services/generation', () => ({
   generateImage: vi.fn(),
   downloadImage: vi.fn()
 }));
+vi.mock('@/utils/lastResultStore', () => ({
+  loadLastResult: vi.fn(),
+  saveLastResult: vi.fn(),
+  clearLastResult: vi.fn()
+}));
+
+enableAutoUnmount(afterEach);
 
 const RESETS_AT = '2026-12-10T05:00:00Z';
+const SUCCESS: GenerateResponse = { imageUrl: 'data:image/png;base64,AA', generationId: 'g1', usage: { used: 4, limit: 20, resetsAt: RESETS_AT } };
 
 async function setup(state: ReturnType<typeof subscriptionState> | null, path = '/images?prompt=un%20drag%C3%B3n%20de%20cristal') {
   if (state) {
@@ -44,7 +56,23 @@ beforeEach(() => {
   vi.mocked(getSubscription).mockReset();
   vi.mocked(generateImage).mockReset();
   vi.mocked(uploadReferenceImage).mockReset();
+  vi.mocked(downloadImage).mockReset();
+  vi.mocked(loadLastResult).mockReset().mockResolvedValue(null);
+  vi.mocked(saveLastResult).mockReset().mockResolvedValue();
 });
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const beforeUnloadPrevented = () => {
+  const event = new Event('beforeunload', { cancelable: true });
+  window.dispatchEvent(event);
+  return event.defaultPrevented;
+};
+
+const bodyButton = (text: string) =>
+  Array.from(document.body.querySelectorAll<HTMLButtonElement>('button')).find((b) => b.textContent?.trim() === text || b.getAttribute('aria-label') === text);
 
 describe('ImageGeneratorView', () => {
   it('sin código muestra "Suscríbete desde S/15/mes" y el botón deshabilitado', async () => {
@@ -145,5 +173,95 @@ describe('ImageGeneratorView', () => {
 
     expect(uploadReferenceImage).toHaveBeenCalledTimes(2);
     expect(vi.mocked(generateImage).mock.calls[0]![0].referenceImageId).toBe('up-2');
+  });
+
+  it('mientras genera rota mensajes de progreso y avisa antes de cerrar la pestaña', async () => {
+    const wrapper = await setup(subscriptionState());
+    let finish!: (response: GenerateResponse) => void;
+    vi.mocked(generateImage).mockReturnValue(new Promise((resolve) => (finish = resolve)));
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+
+    expect(beforeUnloadPrevented()).toBe(false);
+    await generateButton(wrapper).trigger('click');
+    await flushPromises();
+
+    const progress = () => wrapper.find('[data-testid="generation-progress"]');
+    expect(progress().attributes('aria-live')).toBe('polite');
+    expect(progress().text()).toContain('1 a 3 minutos');
+    vi.advanceTimersByTime(PROGRESS_INTERVAL_MS);
+    await nextTick();
+    expect(progress().text()).toBe('Leyendo tu descripción…');
+    expect(beforeUnloadPrevented()).toBe(true);
+
+    finish(SUCCESS);
+    await flushPromises();
+    expect(progress().exists()).toBe(false);
+    expect(beforeUnloadPrevented()).toBe(false);
+  });
+
+  it('guarda el resultado y pide confirmación al cerrarlo sin descargar', async () => {
+    const wrapper = await setup(subscriptionState());
+    vi.mocked(generateImage).mockResolvedValue(SUCCESS);
+    vi.mocked(getSubscription).mockResolvedValue(subscriptionState({ usage: SUCCESS.usage }));
+
+    await generateButton(wrapper).trigger('click');
+    await flushPromises();
+    expect(saveLastResult).toHaveBeenCalledWith(expect.objectContaining({ imageUrl: SUCCESS.imageUrl, prompt: 'un dragón de cristal' }));
+
+    bodyButton('Cerrar')!.click();
+    await flushPromises();
+    expect(document.body.textContent).toContain('¿Cerrar sin descargar?');
+
+    bodyButton('Seguir viéndola')!.click();
+    await flushPromises();
+    expect(document.body.textContent).not.toContain('¿Cerrar sin descargar?');
+    expect(document.body.querySelector(`img[src="${SUCCESS.imageUrl}"]`)).not.toBeNull();
+
+    bodyButton('Cerrar')!.click();
+    await flushPromises();
+    bodyButton('Cerrar sin descargar')!.click();
+    await flushPromises();
+    expect(document.body.querySelector(`img[src="${SUCCESS.imageUrl}"]`)).toBeNull();
+    // El formulario queda listo para otra imagen
+    expect((wrapper.find('textarea').element as HTMLTextAreaElement).value).toBe('');
+  });
+
+  it('si ya se descargó, cierra el resultado sin preguntar', async () => {
+    const wrapper = await setup(subscriptionState());
+    vi.mocked(generateImage).mockResolvedValue(SUCCESS);
+    vi.mocked(getSubscription).mockResolvedValue(subscriptionState({ usage: SUCCESS.usage }));
+
+    await generateButton(wrapper).trigger('click');
+    await flushPromises();
+    bodyButton('Descargar Imagen')!.click();
+    await flushPromises();
+    expect(downloadImage).toHaveBeenCalledWith(SUCCESS.imageUrl);
+
+    bodyButton('Cerrar')!.click();
+    await flushPromises();
+    expect(document.body.textContent).not.toContain('¿Cerrar sin descargar?');
+    expect(document.body.querySelector(`img[src="${SUCCESS.imageUrl}"]`)).toBeNull();
+  });
+
+  it('"Ver mi última imagen" abre la imagen guardada en este navegador', async () => {
+    const stored = { imageUrl: 'data:image/png;base64,LAST', prompt: 'un faro en la tormenta', generationId: 'old', createdAt: '2026-12-08T10:00:00Z' };
+    vi.mocked(loadLastResult).mockResolvedValue(stored);
+    const wrapper = await setup(subscriptionState());
+
+    await wrapper.find('[data-testid="show-last-result"]').trigger('click');
+    await flushPromises();
+    expect(document.body.querySelector(`img[src="${stored.imageUrl}"]`)).not.toBeNull();
+    expect(document.body.textContent).toContain('un faro en la tormenta');
+
+    // Ya está guardada: se cierra sin pedir confirmación
+    bodyButton('Cerrar')!.click();
+    await flushPromises();
+    expect(document.body.textContent).not.toContain('¿Cerrar sin descargar?');
+    expect(document.body.querySelector(`img[src="${stored.imageUrl}"]`)).toBeNull();
+  });
+
+  it('sin imagen guardada no muestra "Ver mi última imagen"', async () => {
+    const wrapper = await setup(subscriptionState());
+    expect(wrapper.find('[data-testid="show-last-result"]').exists()).toBe(false);
   });
 });
