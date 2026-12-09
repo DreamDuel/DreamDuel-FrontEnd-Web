@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useAdminSession } from '@/composables/useAdminSession';
 import { getStats } from '@/services/admin';
 import { ApiError } from '@/services/api';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 import type { AdminStats } from '@/services/types';
 import { formatUsd } from '@/utils/format';
 
@@ -57,7 +57,7 @@ const formatDay = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateStrin
 
 <template>
   <section :aria-label="t('admin.tabs.stats')">
-    <p v-if="error" class="text-error text-sm mb-4" role="alert">{{ t(errorMessageKey(error)) }}</p>
+    <p v-if="error" class="text-error text-sm mb-4" role="alert">{{ t(errorMessageKey(error), ERROR_MESSAGE_PARAMS) }}</p>
     <p v-if="loading && !stats" class="text-text-secondary" role="status">{{ t('common.loading') }}</p>
 
     <template v-if="stats">

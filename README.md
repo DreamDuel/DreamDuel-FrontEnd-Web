@@ -21,7 +21,7 @@ npm run dev            # http://localhost:5173
 | Comando | Descripción |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Chequeo de tipos + build de producción en `dist/` (exige `VITE_API_URL`) |
+| `npm run build` | Chequeo de tipos + build de producción en `dist/` (exige `VITE_API_URL` y `VITE_SUPPORT_EMAIL`) |
 | `npm run type-check` | Solo chequeo de tipos (`vue-tsc`) |
 | `npm run lint` | ESLint |
 | `npm test` | Tests (Vitest); `npm run test:watch` para modo interactivo |
@@ -32,6 +32,7 @@ npm run dev            # http://localhost:5173
 | Variable | Descripción |
 |---|---|
 | `VITE_API_URL` | URL del backend **incluyendo** `/api` (ej. `https://dreamduel-backend-web.onrender.com/api`). Obligatoria en el build de producción: si falta, `npm run build` falla. En desarrollo, por defecto `http://localhost:8000/api`. |
+| `VITE_SUPPORT_EMAIL` | Único correo de contacto que ve el usuario: soporte, privacidad, páginas legales y mensajes de error. Obligatoria en el build de producción (falla si falta o no es un email válido). En desarrollo, por defecto `soporte@example.com`. No escribas emails a mano en el código: usa `SUPPORT_EMAIL` de `src/config.ts` (hay un test que lo comprueba). |
 
 ## Estructura
 
@@ -98,6 +99,6 @@ Los ejemplos están en `src/data/gallery.ts` y sus imágenes van en `public/gall
 
 Vercel. `vercel.json` mantiene la reescritura de la SPA a `index.html` y añade las cabeceras de seguridad: Content-Security-Policy (la app, la API y Microsoft Clarity), `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` y `X-Robots-Tag: noindex` en `/admin`. **Si cambia el dominio de la API, actualiza `connect-src` en la CSP.**
 
-Define `VITE_API_URL` en las variables de entorno del proyecto en Vercel. `public/robots.txt` bloquea `/admin` y `public/sitemap.xml` lista las rutas públicas.
+Define `VITE_API_URL` y `VITE_SUPPORT_EMAIL` en las variables de entorno del proyecto en Vercel. `public/robots.txt` bloquea `/admin` y `public/sitemap.xml` lista las rutas públicas.
 
 El CI de GitHub Actions ejecuta lint, type-check, tests y build en cada push y pull request. Dependabot propone actualizaciones semanales de npm y de GitHub Actions.

@@ -23,5 +23,6 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          # El build de producción exige VITE_API_URL; aquí solo se comprueba que compile.
+          # El build de producción exige VITE_API_URL y VITE_SUPPORT_EMAIL; aquí solo se comprueba que compile.
           VITE_API_URL: https://dreamduel-backend-web.onrender.com/api
+          VITE_SUPPORT_EMAIL: soporte@example.com

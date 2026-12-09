@@ -5,7 +5,7 @@ import { MagnifyingGlassIcon } from '@heroicons/vue/24/outline';
 import ConfirmDialog from '../ConfirmDialog.vue';
 import StatusBadge from '../StatusBadge.vue';
 import { useAdminSubscriptions } from '@/composables/useAdminSubscriptions';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 import type { AdminSubscription } from '@/services/types';
 import { formatDate } from '@/utils/format';
 
@@ -73,7 +73,7 @@ const btn = 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colo
       </button>
     </form>
 
-    <p v-if="subs.error.value" class="text-error text-sm mb-3" role="alert">{{ t(errorMessageKey(subs.error.value)) }}</p>
+    <p v-if="subs.error.value" class="text-error text-sm mb-3" role="alert">{{ t(errorMessageKey(subs.error.value), ERROR_MESSAGE_PARAMS) }}</p>
     <p class="text-text-secondary text-sm mb-3" role="status">{{ t('admin.subs.count', { n: subs.total.value }) }}</p>
 
     <ul class="space-y-3">
@@ -115,7 +115,7 @@ const btn = 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colo
         <input data-clarity-mask="True" id="extend-days" v-model.number="days" type="number" min="1" max="365" :class="inputClass" class="w-full" :aria-invalid="!daysValid" />
         <p v-if="!daysValid" class="text-error text-xs mt-1">{{ t('admin.daysInvalid') }}</p>
       </div>
-      <p v-if="actionError" class="text-error text-sm mb-4" role="alert">{{ t(actionError) }}</p>
+      <p v-if="actionError" class="text-error text-sm mb-4" role="alert">{{ t(actionError, ERROR_MESSAGE_PARAMS) }}</p>
     </ConfirmDialog>
   </section>
 </template>

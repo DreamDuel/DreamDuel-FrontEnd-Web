@@ -2,7 +2,7 @@
 import { reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BaseModal from '../BaseModal.vue';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 import type { AdminPayment, ApprovePaymentRequest, PlanId } from '@/services/types';
 import { formatUsd } from '@/utils/format';
 
@@ -105,7 +105,7 @@ const inputClass =
           <textarea data-clarity-mask="True" id="approve-note" v-model="form.note" :class="inputClass" rows="2" maxlength="500"></textarea>
         </div>
 
-        <p v-if="serverError" class="text-error text-sm" role="alert">{{ t(serverError) }}</p>
+        <p v-if="serverError" class="text-error text-sm" role="alert">{{ t(serverError, ERROR_MESSAGE_PARAMS) }}</p>
 
         <div class="flex flex-col-reverse sm:flex-row gap-3">
           <button type="button" class="flex-1 px-5 py-3 rounded-xl border border-white/10 text-text-primary font-semibold" @click="emit('close')">{{ t('common.cancel') }}</button>

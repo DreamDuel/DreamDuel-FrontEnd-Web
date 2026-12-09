@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ArrowTopRightOnSquareIcon, BellAlertIcon, CheckBadgeIcon, LightBulbIcon } from '@heroicons/vue/24/outline';
 import CopyButton from './CopyButton.vue';
+import { SUPPORT_EMAIL } from '@/config';
 import { formatDateTime, formatUsd } from '@/utils/format';
 
 const props = withDefaults(
@@ -98,7 +99,7 @@ const numberClass =
               <ArrowTopRightOnSquareIcon class="h-4 w-4" aria-hidden="true" />
               <span class="sr-only">{{ t('common.opensNewTab') }}</span>
             </a>
-            <p v-else class="mt-2 text-warning text-sm">{{ t('payment.paypalUnavailable') }}</p>
+            <p v-else class="mt-2 text-warning text-sm">{{ t('payment.paypalUnavailable', { email: SUPPORT_EMAIL }) }}</p>
           </div>
         </li>
         <li :class="stepClass">

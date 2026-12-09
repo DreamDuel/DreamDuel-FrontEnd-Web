@@ -237,7 +237,7 @@ export default {
     step2Before: 'PayPal opens in a new tab.',
     step2Emphasis: 'Paste your code in the payment note.',
     payWithPaypal: 'Pay on PayPal',
-    paypalUnavailable: 'The payment link is not available right now. Please contact support.',
+    paypalUnavailable: 'The payment link is not available right now. Please write to {email}.',
     step3Title: 'Wait for verification',
     step3Text: 'We check every payment by hand. Hours: {hours}. {wait}.',
     goodsAndServicesTip: 'Tip: if PayPal asks for the payment type, choose "Goods and services".',
@@ -268,8 +268,8 @@ export default {
     },
     statusText: {
       expired: 'Renew it with the same code to keep creating.',
-      rejected: 'We couldn’t validate your payment. Get a new code or contact support.',
-      cancelled: 'This code can no longer be used. Get a new code or contact support.'
+      rejected: 'We couldn’t validate your payment. Get a new code or write to {email}.',
+      cancelled: 'This code can no longer be used. Get a new code or write to {email}.'
     },
     newCode: 'Get a new code',
     contactSupport: 'Contact support',
@@ -347,16 +347,16 @@ export default {
     }
   },
   errors: {
-    GENERIC: 'Something went wrong. Please try again in a moment.',
+    GENERIC: 'Something went wrong. Please try again in a moment. If it keeps happening, write to {email}.',
     VALIDATION_ERROR: 'Some of the data is not valid. Check it and try again.',
     CONTENT_NOT_ALLOWED: 'That content is not allowed: DreamDuel is suitable for all audiences. Nothing was deducted from your quota.',
     INVALID_CODE: 'The code must have the format DD-XXXX-XXXX.',
     SUBSCRIPTION_NOT_FOUND: 'We couldn’t find a subscription with that code.',
     PAYMENT_PENDING: 'Your payment is still being verified. We’ll let you know when it’s active.',
     SUBSCRIPTION_EXPIRED: 'Your subscription has expired. Renew it to keep creating.',
-    SUBSCRIPTION_INVALID: 'This subscription is no longer valid. Get a new code or contact us.',
-    DEVICE_LIMIT: 'This code is already used on the maximum number of devices. Contact support if you need to free one up.',
-    PAYMENTS_NOT_CONFIGURED: 'Payments are not available right now. Please try again later.',
+    SUBSCRIPTION_INVALID: 'This subscription is no longer valid. Get a new code or write to {email}.',
+    DEVICE_LIMIT: 'This code is already used on the maximum number of devices. Write to {email} if you need to free one up.',
+    PAYMENTS_NOT_CONFIGURED: 'Payments are not available right now. Please try again later or write to {email}.',
     DAILY_LIMIT_REACHED: 'You reached today’s image limit. Come back tomorrow.',
     TOO_MANY_CONCURRENT: 'You already have a generation in progress. Wait for it to finish before starting another.',
     GENERATION_FAILED: 'The image could not be generated. It was not deducted from your quota.',
@@ -369,7 +369,7 @@ export default {
     EMPTY_FILE: 'The file is empty.',
     REQUEST_TOO_LARGE: 'The request is too large.',
     RATE_LIMITED: 'Too many attempts in a row. Wait a moment and try again.',
-    INTERNAL_ERROR: 'There was a server error. Please try again in a moment.',
+    INTERNAL_ERROR: 'There was a server error. Please try again in a moment. If it keeps happening, write to {email}.',
     UNAUTHORIZED: 'Invalid or expired admin token.',
     ADMIN_DISABLED: 'The admin panel is not configured on the server.',
     PAYMENT_NOT_FOUND: 'That payment does not exist.',
@@ -570,7 +570,7 @@ export default {
       section1: {
         title: 'Controller',
         // TODO(legal): add the name or company name, ID or tax number (RUC) and address of the data controller.
-        content: 'DreamDuel is responsible for the data described in this policy. For any privacy question, write to {privacy}.'
+        content: 'DreamDuel is responsible for the data described in this policy. For any privacy question, write to {support}.'
       },
       section2: {
         title: 'What data we keep',
@@ -607,7 +607,7 @@ export default {
       section9: {
         title: 'Your rights',
         // TODO(legal): review the procedure under Peru’s Personal Data Protection Law No. 29733 and other applicable laws.
-        content: 'You can ask to access, correct or delete your data, or object to its use, by writing to {privacy} with your subscription code. If you delete your data, the subscription stops working.'
+        content: 'You can ask to access, correct or delete your data, or object to its use, by writing to {support} with your subscription code. If you delete your data, the subscription stops working.'
       },
       section10: {
         title: 'Minors',

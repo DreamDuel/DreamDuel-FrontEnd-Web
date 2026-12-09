@@ -12,11 +12,14 @@ export const API_URL = (import.meta.env.VITE_API_URL?.trim() || DEV_API_URL).rep
 /** URL pública del sitio (canonical, Open Graph y sitemap) */
 export const SITE_URL = 'https://www.dreamduel.lat';
 
-/** Correo de soporte */
-export const SUPPORT_EMAIL = 'support@dreamduel.com';
+/** Solo para desarrollo y tests: dominio reservado, nunca llega a producción */
+const DEV_SUPPORT_EMAIL = 'soporte@example.com';
 
-/** Correo para temas de privacidad */
-export const PRIVACY_EMAIL = 'privacy@dreamduel.com';
+/**
+ * Único correo de contacto (soporte, privacidad, legales y mensajes de error).
+ * En el build de producción VITE_SUPPORT_EMAIL es obligatoria: vite.config.ts hace fallar el build si falta.
+ */
+export const SUPPORT_EMAIL = import.meta.env.VITE_SUPPORT_EMAIL?.trim() || DEV_SUPPORT_EMAIL;
 
 /** Proyecto de Microsoft Clarity (analítica; nunca se carga en /admin) */
 export const CLARITY_PROJECT_ID = 'w944dsdruo';

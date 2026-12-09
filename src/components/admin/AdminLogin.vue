@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { LockClosedIcon } from '@heroicons/vue/24/outline';
 import { useAdminSession } from '@/composables/useAdminSession';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 
 const { t } = useI18n();
 const session = useAdminSession();
@@ -48,7 +48,7 @@ async function submit() {
         :aria-describedby="errorKey ? 'admin-token-error' : undefined"
         class="w-full px-4 py-3 bg-background-deep border border-white/10 rounded-xl text-text-primary font-mono focus:border-primary focus:ring-2 focus:ring-primary/50 outline-none"
       />
-      <p v-if="errorKey" id="admin-token-error" class="text-error text-sm mt-2" role="alert">{{ t(errorKey) }}</p>
+      <p v-if="errorKey" id="admin-token-error" class="text-error text-sm mt-2" role="alert">{{ t(errorKey, ERROR_MESSAGE_PARAMS) }}</p>
     </div>
     <button
       type="submit"

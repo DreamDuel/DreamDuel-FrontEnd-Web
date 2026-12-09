@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import en from '@/locales/en';
 import es from '@/locales/es';
 import { ApiError } from './api';
-import { KNOWN_ERROR_CODES, errorMessageKey } from './errors';
+import { ERROR_MESSAGE_PARAMS, KNOWN_ERROR_CODES, errorMessageKey } from './errors';
+import { SUPPORT_EMAIL } from '@/config';
+import i18n from '@/i18n';
 
 // Todos los códigos que el backend puede devolver (app/**/*.py, AppError(..., "CODE", ...))
 const BACKEND_CODES = [
@@ -60,5 +62,24 @@ describe('mapa de errores', () => {
     expect(errorMessageKey(new ApiError(418, 'I_AM_A_TEAPOT', 'raw'))).toBe('errors.GENERIC');
     expect(errorMessageKey(new ApiError(502, 'HTTP_502', 'raw'))).toBe('errors.GENERIC');
     expect(errorMessageKey(new Error('boom'))).toBe('errors.GENERIC');
+  });
+
+  it('los mensajes que mandan a soporte muestran el email configurado', () => {
+    i18n.global.locale.value = 'es';
+    const text = i18n.global.t(errorMessageKey(new ApiError(403, 'DEVICE_LIMIT', 'raw')), ERROR_MESSAGE_PARAMS);
+    expect(text).toContain(SUPPORT_EMAIL);
+    expect(i18n.global.t(errorMessageKey(new Error('boom')), ERROR_MESSAGE_PARAMS)).toContain(SUPPORT_EMAIL);
+  });
+});
+
+describe('emails de contacto', () => {
+  const sources = import.meta.glob(['/src/**/*.{ts,vue}', '!/src/**/*.test.ts'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+  it('ningún archivo escribe un email a mano: todo sale de SUPPORT_EMAIL (VITE_SUPPORT_EMAIL)', () => {
+    const offenders = Object.entries(sources)
+      .filter(([file]) => file !== '/src/config.ts')
+      .filter(([, source]) => /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(source.replace(/\{'@'\}/g, '')))
+      .map(([file]) => file);
+    expect(offenders).toEqual([]);
   });
 });

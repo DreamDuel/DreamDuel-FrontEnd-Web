@@ -1,6 +1,6 @@
 import { MAX_DEVICES, SUPPORT_EMAIL } from '@/config';
 import type { ApiError } from '@/services/api';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 import type { Usage } from '@/services/types';
 import { formatTime, nextLimaMidnight } from './format';
 
@@ -31,7 +31,7 @@ export function generationErrorMessage(error: ApiError, ctx: GenerationErrorCont
     case 'DEVICE_LIMIT':
       return ctx.t('imageGenerator.errors.deviceLimit', { max: MAX_DEVICES, email: SUPPORT_EMAIL });
     default:
-      return ctx.t(errorMessageKey(error));
+      return ctx.t(errorMessageKey(error), ERROR_MESSAGE_PARAMS);
   }
 }
 

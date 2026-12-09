@@ -2,7 +2,7 @@
 import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CODE_LENGTH, isValidCode, normalizeCode } from '@/utils/subscriptionCode';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 
 const props = defineProps<{ verify: (code: string) => Promise<void> }>();
 const emit = defineEmits<{ verified: [] }>();
@@ -57,7 +57,7 @@ async function submit() {
         class="w-full px-4 py-3 bg-background-deep border border-white/10 rounded-xl text-text-primary font-mono text-lg tracking-wider placeholder-text-tertiary focus:border-primary focus:ring-2 focus:ring-primary/50 outline-none transition-all"
         @input="onInput"
       />
-      <p v-if="errorKey" :id="`${inputId}-error`" class="text-error text-sm mt-2" role="alert">{{ t(errorKey) }}</p>
+      <p v-if="errorKey" :id="`${inputId}-error`" class="text-error text-sm mt-2" role="alert">{{ t(errorKey, ERROR_MESSAGE_PARAMS) }}</p>
       <p v-else :id="`${inputId}-hint`" class="text-text-secondary text-xs mt-2">{{ t('subscribe.haveCodeHint') }}</p>
     </div>
     <button

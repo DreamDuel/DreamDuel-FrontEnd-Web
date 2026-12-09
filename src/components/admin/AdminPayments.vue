@@ -5,7 +5,7 @@ import { ArrowPathIcon } from '@heroicons/vue/24/outline';
 import ApprovePaymentDialog from './ApprovePaymentDialog.vue';
 import ConfirmDialog from '../ConfirmDialog.vue';
 import type { useAdminPayments } from '@/composables/useAdminPayments';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 import type { AdminPayment } from '@/services/types';
 import { formatUsd } from '@/utils/format';
 
@@ -59,8 +59,8 @@ const btn = 'px-3 py-2 rounded-lg text-sm font-semibold transition-colors';
       </button>
     </div>
 
-    <p v-if="payments.error.value" class="text-error text-sm mb-4" role="alert">{{ t(errorMessageKey(payments.error.value)) }}</p>
-    <p v-if="actionError" class="text-error text-sm mb-4" role="alert">{{ t(actionError) }}</p>
+    <p v-if="payments.error.value" class="text-error text-sm mb-4" role="alert">{{ t(errorMessageKey(payments.error.value), ERROR_MESSAGE_PARAMS) }}</p>
+    <p v-if="actionError" class="text-error text-sm mb-4" role="alert">{{ t(actionError, ERROR_MESSAGE_PARAMS) }}</p>
     <p v-if="!payments.items.value.length && !payments.loading.value" class="text-center text-text-secondary py-10">{{ t('admin.payments.empty') }}</p>
 
     <!-- Tarjetas (móvil) -->

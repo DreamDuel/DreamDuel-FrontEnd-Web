@@ -1,5 +1,5 @@
 <script lang="ts">
-import { PRIVACY_EMAIL, SUPPORT_EMAIL } from '@/config';
+import { SUPPORT_EMAIL } from '@/config';
 
 /** Fecha de la última modificación del contenido legal */
 export const LEGAL_LAST_UPDATED = new Date(2026, 11, 9);
@@ -7,7 +7,7 @@ export const LEGAL_LAST_UPDATED = new Date(2026, 11, 9);
 /** Número de secciones de cada documento (legal.<doc>.section1..N en i18n) */
 export const LEGAL_DOCS = {
   terms: { sections: 11, email: SUPPORT_EMAIL },
-  privacy: { sections: 11, email: PRIVACY_EMAIL }
+  privacy: { sections: 11, email: SUPPORT_EMAIL }
 } as const;
 </script>
 
@@ -24,7 +24,7 @@ const router = useRouter();
 const { t, locale } = useI18n();
 
 const doc = computed(() => LEGAL_DOCS[props.doc]);
-const params = { support: SUPPORT_EMAIL, privacy: PRIVACY_EMAIL };
+const params = { support: SUPPORT_EMAIL };
 const lastUpdated = computed(() => LEGAL_LAST_UPDATED.toLocaleDateString(locale.value, { dateStyle: 'long' }));
 
 function goBack() {

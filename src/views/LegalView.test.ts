@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { enableAutoUnmount } from '@vue/test-utils';
 import LegalView, { LEGAL_DOCS } from './LegalView.vue';
-import { PRIVACY_EMAIL, SUPPORT_EMAIL } from '@/config';
+import { SUPPORT_EMAIL } from '@/config';
 import es from '@/locales/es';
 import { mountWithApp } from '@/test/helpers';
 
@@ -42,7 +42,7 @@ describe('LegalView', () => {
     }
     expect(text).toContain('se borra al usarla');
     expect(text).toContain('Las imágenes generadas no se guardan en nuestros servidores');
-    expect(text).toContain(PRIVACY_EMAIL);
+    expect(text).toContain(SUPPORT_EMAIL);
   });
 
   it('la privacidad explica Clarity, qué recoge y que los campos de texto se enmascaran', async () => {

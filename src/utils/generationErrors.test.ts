@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import i18n from '@/i18n';
+import { SUPPORT_EMAIL } from '@/config';
 import { ApiError } from '@/services/api';
 import { generationErrorMessage } from './generationErrors';
 import { nextLimaMidnight } from './format';
@@ -48,7 +49,7 @@ describe('generationErrorMessage', () => {
     });
 
     expect(message).toContain('3 dispositivos');
-    expect(message).toContain('support@dreamduel.com');
+    expect(message).toContain(SUPPORT_EMAIL);
   });
 
   it('el resto usa el mapa de errores, nunca el texto del servidor', () => {

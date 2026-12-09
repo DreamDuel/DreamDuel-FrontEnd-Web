@@ -9,7 +9,7 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { usePlans } from '@/composables/usePlans';
 import { useSubscription } from '@/composables/useSubscription';
 import { SUPPORT_EMAIL } from '@/config';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 import type { PaymentInstructions } from '@/services/types';
 
 const { t } = useI18n();
@@ -73,7 +73,7 @@ const primaryButton =
 
       <p v-if="!sub.data.value && sub.loading.value" class="text-text-secondary text-center py-10" role="status">{{ t('common.loading') }}</p>
       <div v-else-if="!sub.data.value && sub.error.value" class="bg-background-card rounded-2xl p-6 text-center" role="alert">
-        <p class="text-error mb-4">{{ t(errorMessageKey(sub.error.value)) }}</p>
+        <p class="text-error mb-4">{{ t(errorMessageKey(sub.error.value), ERROR_MESSAGE_PARAMS) }}</p>
         <button type="button" :class="primaryButton" @click="sub.refresh()">{{ t('common.retry') }}</button>
       </div>
 
@@ -88,7 +88,7 @@ const primaryButton =
 
         <section v-if="sub.status.value === 'expired' || invalid" class="bg-background-card border border-accent-crimson/30 rounded-2xl p-5 sm:p-6" role="status">
           <p class="text-text-primary font-semibold mb-1">{{ t(`account.statusTitle.${sub.status.value}`) }}</p>
-          <p class="text-text-secondary text-sm">{{ t(`account.statusText.${sub.status.value}`) }}</p>
+          <p class="text-text-secondary text-sm">{{ t(`account.statusText.${sub.status.value}`, { email: SUPPORT_EMAIL }) }}</p>
           <div class="mt-4 flex flex-wrap gap-3">
             <button v-if="invalid" type="button" :class="primaryButton" @click="newCode">{{ t('account.newCode') }}</button>
             <a :href="supportHref" class="px-5 py-3 rounded-xl border border-white/10 text-text-secondary hover:text-text-primary font-semibold">{{ t('account.contactSupport') }}</a>
@@ -99,7 +99,7 @@ const primaryButton =
           <h2 class="text-xl font-bold text-text-primary mb-1">{{ t('account.renewTitle') }}</h2>
           <p class="text-text-secondary text-sm mb-4">{{ t('account.renewText') }}</p>
           <button type="button" :class="primaryButton" :disabled="renewing" @click="renew">{{ renewing ? t('common.loading') : t('account.renew') }}</button>
-          <p v-if="actionError" class="text-error text-sm mt-3" role="alert">{{ t(actionError) }}</p>
+          <p v-if="actionError" class="text-error text-sm mt-3" role="alert">{{ t(actionError, ERROR_MESSAGE_PARAMS) }}</p>
         </section>
 
         <section v-if="payment" class="bg-background-card border border-white/10 rounded-2xl p-5 sm:p-6">

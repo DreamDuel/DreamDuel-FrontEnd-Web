@@ -8,13 +8,29 @@ import { fileURLToPath, URL } from 'node:url'
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
 
-  // Sin URL de la API, el build de producción apuntaría a ninguna parte: mejor fallar aquí.
-  if (command === 'build' && mode === 'production' && !env.VITE_API_URL?.trim()) {
-    throw new Error(
-      '\n\nFalta VITE_API_URL: es obligatoria en el build de producción.\n' +
-        'Defínela en .env (local) o en las variables de entorno de Vercel, incluyendo /api.\n' +
-        'Ejemplo: VITE_API_URL=https://dreamduel-backend-web.onrender.com/api\n'
-    )
+  // Sin estas variables el build de producción apuntaría a ninguna parte: mejor fallar aquí.
+  if (command === 'build' && mode === 'production') {
+    const problems: string[] = []
+    if (!env.VITE_API_URL?.trim()) {
+      problems.push(
+        'Falta VITE_API_URL (URL del backend incluyendo /api).\n' +
+          '  Ejemplo: VITE_API_URL=https://dreamduel-backend-web.onrender.com/api'
+      )
+    }
+    const supportEmail = env.VITE_SUPPORT_EMAIL?.trim()
+    if (!supportEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supportEmail)) {
+      problems.push(
+        `${supportEmail ? 'VITE_SUPPORT_EMAIL no es un email válido' : 'Falta VITE_SUPPORT_EMAIL'} (correo de soporte que ven los usuarios).\n` +
+          '  Ejemplo: VITE_SUPPORT_EMAIL=soporte@tudominio.com'
+      )
+    }
+    if (problems.length) {
+      throw new Error(
+        '\n\nVariables obligatorias en el build de producción:\n- ' +
+          problems.join('\n- ') +
+          '\nDefínelas en .env (local) o en las variables de entorno de Vercel.\n'
+      )
+    }
   }
 
   return {

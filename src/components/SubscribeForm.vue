@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { ERROR_MESSAGE_PARAMS } from '@/services/errors';
 import PlanPicker from './PlanPicker.vue';
 import type { Plan, PlanId } from '@/services/types';
 
@@ -55,7 +56,7 @@ const submit = () => {
       </p>
     </div>
 
-    <p v-if="errorKey" class="text-error text-sm" role="alert">{{ t(errorKey) }}</p>
+    <p v-if="errorKey" class="text-error text-sm" role="alert">{{ t(errorKey, ERROR_MESSAGE_PARAMS) }}</p>
 
     <button
       type="submit"

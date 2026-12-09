@@ -1,4 +1,11 @@
 import { CLIENT_ERROR_CODES, isApiError } from './api';
+import { SUPPORT_EMAIL } from '@/config';
+
+/**
+ * Parámetros que reciben todos los mensajes de error: así cualquiera puede citar {email} de soporte.
+ * Úsalo siempre al traducir: t(errorMessageKey(err), ERROR_MESSAGE_PARAMS).
+ */
+export const ERROR_MESSAGE_PARAMS: Readonly<{ email: string }> = Object.freeze({ email: SUPPORT_EMAIL });
 
 /**
  * Códigos de error con mensaje propio en i18n (errors.<CODE>).

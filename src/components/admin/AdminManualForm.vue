@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import CopyButton from '../CopyButton.vue';
 import { useAdminSession } from '@/composables/useAdminSession';
 import { createManualSubscription } from '@/services/admin';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 import type { AdminSubscription, PlanId } from '@/services/types';
 
 const { t } = useI18n();
@@ -65,7 +65,7 @@ const inputClass = 'w-full px-3 py-2.5 bg-background-deep border border-white/10
         <label for="manual-note" class="block text-sm font-semibold text-text-primary mb-1">{{ t('admin.noteLabel') }}</label>
         <textarea data-clarity-mask="True" id="manual-note" v-model="form.note" rows="2" maxlength="500" :class="inputClass"></textarea>
       </div>
-      <p v-if="errorKey" class="text-error text-sm" role="alert">{{ t(errorKey) }}</p>
+      <p v-if="errorKey" class="text-error text-sm" role="alert">{{ t(errorKey, ERROR_MESSAGE_PARAMS) }}</p>
       <button type="submit" :disabled="busy || !daysValid" class="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-primary to-accent-teal disabled:opacity-60">
         {{ busy ? t('common.loading') : t('admin.manual.submit') }}
       </button>

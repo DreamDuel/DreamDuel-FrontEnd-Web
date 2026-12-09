@@ -238,7 +238,7 @@ export default {
     step2Before: 'Se abre PayPal en una pestaña nueva.',
     step2Emphasis: 'Pega tu código en la nota del pago.',
     payWithPaypal: 'Pagar en PayPal',
-    paypalUnavailable: 'El enlace de pago no está disponible ahora mismo. Escríbenos a soporte.',
+    paypalUnavailable: 'El enlace de pago no está disponible ahora mismo. Escríbenos a {email}.',
     step3Title: 'Espera la verificación',
     step3Text: 'Revisamos cada pago a mano. Horario: {hours}. {wait}.',
     goodsAndServicesTip: 'Consejo: si PayPal te pregunta el tipo de pago, elige "Bienes y servicios".',
@@ -269,8 +269,8 @@ export default {
     },
     statusText: {
       expired: 'Renuévala con el mismo código para seguir creando.',
-      rejected: 'No pudimos validar tu pago. Obtén un código nuevo o escríbenos a soporte.',
-      cancelled: 'Este código ya no se puede usar. Obtén un código nuevo o escríbenos a soporte.'
+      rejected: 'No pudimos validar tu pago. Obtén un código nuevo o escríbenos a {email}.',
+      cancelled: 'Este código ya no se puede usar. Obtén un código nuevo o escríbenos a {email}.'
     },
     newCode: 'Obtener nuevo código',
     contactSupport: 'Contactar a soporte',
@@ -348,16 +348,16 @@ export default {
     }
   },
   errors: {
-    GENERIC: 'Algo salió mal. Inténtalo de nuevo en un momento.',
+    GENERIC: 'Algo salió mal. Inténtalo de nuevo en un momento. Si sigue pasando, escríbenos a {email}.',
     VALIDATION_ERROR: 'Algunos datos no son válidos. Revísalos e inténtalo de nuevo.',
     CONTENT_NOT_ALLOWED: 'Ese contenido no está permitido: DreamDuel es apto para todo público. No se descontó nada de tu cupo.',
     INVALID_CODE: 'El código debe tener el formato DD-XXXX-XXXX.',
     SUBSCRIPTION_NOT_FOUND: 'No encontramos ninguna suscripción con ese código.',
     PAYMENT_PENDING: 'Tu pago todavía está en verificación. Te avisaremos cuando se active.',
     SUBSCRIPTION_EXPIRED: 'Tu suscripción venció. Renuévala para seguir creando.',
-    SUBSCRIPTION_INVALID: 'Esta suscripción ya no es válida. Obtén un código nuevo o escríbenos.',
-    DEVICE_LIMIT: 'Este código ya se usa en el máximo de dispositivos permitidos. Escríbenos a soporte si necesitas liberar alguno.',
-    PAYMENTS_NOT_CONFIGURED: 'Los pagos no están disponibles en este momento. Inténtalo más tarde.',
+    SUBSCRIPTION_INVALID: 'Esta suscripción ya no es válida. Obtén un código nuevo o escríbenos a {email}.',
+    DEVICE_LIMIT: 'Este código ya se usa en el máximo de dispositivos permitidos. Escríbenos a {email} si necesitas liberar alguno.',
+    PAYMENTS_NOT_CONFIGURED: 'Los pagos no están disponibles en este momento. Inténtalo más tarde o escríbenos a {email}.',
     DAILY_LIMIT_REACHED: 'Alcanzaste el límite de imágenes de hoy. Vuelve mañana.',
     TOO_MANY_CONCURRENT: 'Ya tienes una generación en curso. Espera a que termine antes de empezar otra.',
     GENERATION_FAILED: 'No se pudo generar la imagen. No se descontó de tu cupo.',
@@ -370,7 +370,7 @@ export default {
     EMPTY_FILE: 'El archivo está vacío.',
     REQUEST_TOO_LARGE: 'La petición es demasiado grande.',
     RATE_LIMITED: 'Demasiados intentos seguidos. Espera un momento y vuelve a probar.',
-    INTERNAL_ERROR: 'Hubo un error en el servidor. Inténtalo de nuevo en un momento.',
+    INTERNAL_ERROR: 'Hubo un error en el servidor. Inténtalo de nuevo en un momento. Si sigue pasando, escríbenos a {email}.',
     UNAUTHORIZED: 'Token de administración inválido o caducado.',
     ADMIN_DISABLED: 'El panel de administración no está configurado en el servidor.',
     PAYMENT_NOT_FOUND: 'Ese pago no existe.',
@@ -571,7 +571,7 @@ export default {
       section1: {
         title: 'Responsable',
         // TODO(legal): completar el nombre o razón social, documento de identidad o RUC y domicilio del responsable del tratamiento.
-        content: 'DreamDuel es responsable de los datos descritos en esta política. Para cualquier consulta de privacidad escríbenos a {privacy}.'
+        content: 'DreamDuel es responsable de los datos descritos en esta política. Para cualquier consulta de privacidad escríbenos a {support}.'
       },
       section2: {
         title: 'Qué datos guardamos',
@@ -608,7 +608,7 @@ export default {
       section9: {
         title: 'Tus derechos',
         // TODO(legal): revisar el procedimiento conforme a la Ley N.º 29733 de Protección de Datos Personales (Perú) y otras leyes aplicables.
-        content: 'Puedes pedir acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso escribiendo a {privacy} con tu código de suscripción. Si borras tus datos, la suscripción deja de funcionar.'
+        content: 'Puedes pedir acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso escribiendo a {support} con tu código de suscripción. Si borras tus datos, la suscripción deja de funcionar.'
       },
       section10: {
         title: 'Menores de edad',

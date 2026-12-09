@@ -7,7 +7,7 @@ import PaymentSteps from '@/components/PaymentSteps.vue';
 import RedeemCodeForm from '@/components/RedeemCodeForm.vue';
 import { usePlans } from '@/composables/usePlans';
 import { useSubscription } from '@/composables/useSubscription';
-import { errorMessageKey } from '@/services/errors';
+import { ERROR_MESSAGE_PARAMS, errorMessageKey } from '@/services/errors';
 import type { PaymentInstructions, PlanId } from '@/services/types';
 import { preselectPlan } from '@/utils/subscriptionCode';
 
@@ -85,7 +85,7 @@ const tabClass = (active: boolean) =>
           <div v-if="tab === 'new'" id="panel-new" role="tabpanel" aria-labelledby="tab-new">
             <p v-if="plansStore.loading.value && !plansStore.plans.value.length" class="text-center text-text-secondary py-10" role="status">{{ t('common.loading') }}</p>
             <div v-else-if="plansStore.error.value && !plansStore.plans.value.length" class="text-center py-8" role="alert">
-              <p class="text-error mb-4">{{ t(errorMessageKey(plansStore.error.value)) }}</p>
+              <p class="text-error mb-4">{{ t(errorMessageKey(plansStore.error.value), ERROR_MESSAGE_PARAMS) }}</p>
               <button type="button" class="px-5 py-2 rounded-lg bg-primary-dark text-white font-semibold" @click="plansStore.reload()">{{ t('common.retry') }}</button>
             </div>
             <SubscribeForm
