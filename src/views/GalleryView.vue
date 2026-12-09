@@ -10,7 +10,7 @@ const { category, items, setCategory, selected } = useGalleryFilter();
 
 const chip = (active: boolean) => [
   'px-4 py-2 rounded-full text-sm font-semibold border transition-colors',
-  active ? 'bg-primary border-primary text-white' : 'border-white/10 text-text-secondary hover:text-text-primary hover:border-primary/50'
+  active ? 'bg-primary-dark border-primary-dark text-white' : 'border-white/10 text-text-secondary hover:text-text-primary hover:border-primary/50'
 ];
 </script>
 

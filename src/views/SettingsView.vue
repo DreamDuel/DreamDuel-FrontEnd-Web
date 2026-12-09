@@ -47,11 +47,12 @@ const changeLanguage = (code: AppLocale) => {
       <!-- Header -->
       <div class="flex items-center space-x-4 mb-8">
         <button
-          @click="router.back()"
+          type="button"
           :aria-label="t('common.back')"
           class="p-2 hover:bg-background-card rounded-lg transition-colors"
+          @click="router.back()"
         >
-          <ArrowLeftIcon class="h-6 w-6 text-text-secondary" />
+          <ArrowLeftIcon class="h-6 w-6 text-text-secondary" aria-hidden="true" />
         </button>
         <h1 class="text-3xl font-bold text-text-primary">{{ t('settings.title') }}</h1>
       </div>
@@ -65,26 +66,28 @@ const changeLanguage = (code: AppLocale) => {
           <div>
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center space-x-2">
-                <LanguageIcon class="h-5 w-5 text-text-secondary" />
+                <LanguageIcon class="h-5 w-5 text-text-secondary" aria-hidden="true" />
                 <div>
-                  <p class="text-text-primary font-medium">{{ t('settings.preferences.language') }}</p>
-                  <p class="text-text-tertiary text-sm">{{ t('settings.preferences.languageDesc') }}</p>
+                  <p id="settings-language-label" class="text-text-primary font-medium">{{ t('settings.preferences.language') }}</p>
+                  <p class="text-text-secondary text-sm">{{ t('settings.preferences.languageDesc') }}</p>
                 </div>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-3" role="group" aria-labelledby="settings-language-label">
               <button
                 v-for="lang in SUPPORTED_LOCALES"
                 :key="lang.code"
-                @click="changeLanguage(lang.code)"
+                type="button"
+                :aria-pressed="locale === lang.code"
                 :class="[
                   'flex items-center justify-center space-x-2 px-4 py-3 rounded-xl font-medium transition-all',
                   locale === lang.code
-                    ? 'bg-primary text-white ring-2 ring-primary/50'
+                    ? 'bg-primary-dark text-white ring-2 ring-primary/50'
                     : 'bg-background-elevated text-text-secondary hover:bg-background-elevated/70 border border-white/10'
                 ]"
+                @click="changeLanguage(lang.code)"
               >
-                <span class="text-2xl">{{ lang.flag }}</span>
+                <span class="text-2xl" aria-hidden="true">{{ lang.flag }}</span>
                 <span>{{ lang.name }}</span>
               </button>
             </div>
@@ -131,14 +134,15 @@ const changeLanguage = (code: AppLocale) => {
       <div class="bg-background-card rounded-2xl p-6">
         <h2 class="text-xl font-bold text-text-primary mb-4">{{ t('settings.legal.title') }}</h2>
         <div class="space-y-3">
-          <button @click="router.push('/terms')" class="w-full text-left px-4 py-3 text-text-secondary hover:text-text-primary hover:bg-background-elevated rounded-xl transition-colors">
+          <router-link to="/terms" class="block w-full text-left px-4 py-3 text-text-secondary hover:text-text-primary hover:bg-background-elevated rounded-xl transition-colors">
             {{ t('settings.legal.terms') }}
-          </button>
-          <button @click="router.push('/privacy')" class="w-full text-left px-4 py-3 text-text-secondary hover:text-text-primary hover:bg-background-elevated rounded-xl transition-colors">
+          </router-link>
+          <router-link to="/privacy" class="block w-full text-left px-4 py-3 text-text-secondary hover:text-text-primary hover:bg-background-elevated rounded-xl transition-colors">
             {{ t('settings.legal.privacy') }}
-          </button>
+          </router-link>
           <a href="https://www.dreamduel.lat" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-4 py-3 text-text-secondary hover:text-text-primary hover:bg-background-elevated rounded-xl transition-colors">
             {{ t('settings.legal.about') }}
+            <span class="sr-only">{{ t('common.opensNewTab') }}</span>
           </a>
         </div>
       </div>

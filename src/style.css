@@ -6,6 +6,23 @@
   body {
     @apply bg-background-deep text-text-primary;
   }
+
+  /* Foco visible por defecto para todo lo que no define su propio estilo de foco */
+  :focus-visible {
+    outline: 2px solid theme('colors.primary.light');
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer utilities {

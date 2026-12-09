@@ -48,7 +48,7 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
         :aria-selected="tab === name"
         :aria-controls="`admin-panel-${name}`"
         class="py-2.5 rounded-lg font-semibold text-sm transition-all"
-        :class="tab === name ? 'bg-primary text-white' : 'text-text-secondary hover:text-text-primary'"
+        :class="tab === name ? 'bg-primary-dark text-white' : 'text-text-secondary hover:text-text-primary'"
         @click="tab = name"
       >
         {{ t(`admin.tabs.${name}`) }}

@@ -39,7 +39,7 @@ const params = computed(() => ({ limit: dailyLimit.value ?? 20, days: subscripti
       <button
         type="button"
         data-autofocus
-        class="mt-8 w-full py-3 bg-primary hover:bg-primary-light text-white font-bold rounded-xl transition-colors"
+        class="mt-8 w-full py-3 bg-primary-dark hover:bg-primary-dark/80 text-white font-bold rounded-xl transition-colors"
         @click="emit('close')"
       >
         <span aria-hidden="true">✓ </span>{{ t('imageGenerator.helpModalClose') }}

@@ -130,7 +130,7 @@ const btn = 'px-3 py-2 rounded-lg text-sm font-semibold transition-colors';
       @confirm="confirmReject"
     >
       <label for="reject-note" class="block text-sm font-semibold text-text-primary mb-1">{{ t('admin.noteLabel') }}</label>
-      <textarea id="reject-note" v-model="rejectNote" rows="2" maxlength="500" class="w-full mb-5 px-3 py-2 bg-background-deep border border-white/10 rounded-xl text-text-primary focus:border-primary outline-none"></textarea>
+      <textarea id="reject-note" v-model="rejectNote" rows="2" maxlength="500" class="w-full mb-5 px-3 py-2 bg-background-deep border border-white/10 rounded-xl text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/50 outline-none"></textarea>
     </ConfirmDialog>
   </section>
 </template>

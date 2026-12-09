@@ -16,7 +16,7 @@ const linkClass =
   <div class="min-h-screen bg-background-deep">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:font-semibold"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary-dark focus:text-white focus:font-semibold"
     >
       {{ t('nav.skipToContent') }}
     </a>

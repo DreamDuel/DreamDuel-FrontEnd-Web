@@ -68,7 +68,7 @@ const btn = 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colo
         <option value="">{{ t('admin.subs.allStatuses') }}</option>
         <option v-for="s in STATUSES" :key="s" :value="s">{{ t(`subscription.status.${s}`) }}</option>
       </select>
-      <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-white font-semibold">
+      <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary-dark text-white font-semibold">
         <MagnifyingGlassIcon class="h-4 w-4" aria-hidden="true" />{{ t('admin.subs.search') }}
       </button>
     </form>

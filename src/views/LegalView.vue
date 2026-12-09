@@ -54,7 +54,7 @@ const onLanguage = (event: Event) => setLocale((event.target as HTMLSelectElemen
             <select
               id="legal-language"
               :value="locale"
-              class="appearance-none pl-10 pr-4 py-2 bg-background-elevated border border-white/10 rounded-lg text-sm text-text-secondary hover:bg-background-elevated/80 focus:border-primary outline-none"
+              class="appearance-none pl-10 pr-4 py-2 bg-background-elevated border border-white/10 rounded-lg text-sm text-text-secondary hover:bg-background-elevated/80 focus:border-primary focus:ring-2 focus:ring-primary/50 outline-none"
               @change="onLanguage"
             >
               <option v-for="lang in SUPPORTED_LOCALES" :key="lang.code" :value="lang.code">{{ lang.name }}</option>

@@ -45,7 +45,7 @@ function startCreating() {
 }
 
 const tabClass = (active: boolean) =>
-  active ? 'bg-primary text-white shadow-lg shadow-primary/30' : 'text-text-secondary hover:text-text-primary';
+  active ? 'bg-primary-dark text-white shadow-lg shadow-primary/30' : 'text-text-secondary hover:text-text-primary';
 </script>
 
 <template>
@@ -86,7 +86,7 @@ const tabClass = (active: boolean) =>
             <p v-if="plansStore.loading.value && !plansStore.plans.value.length" class="text-center text-text-secondary py-10" role="status">{{ t('common.loading') }}</p>
             <div v-else-if="plansStore.error.value && !plansStore.plans.value.length" class="text-center py-8" role="alert">
               <p class="text-error mb-4">{{ t(errorMessageKey(plansStore.error.value)) }}</p>
-              <button type="button" class="px-5 py-2 rounded-lg bg-primary text-white font-semibold" @click="plansStore.reload()">{{ t('common.retry') }}</button>
+              <button type="button" class="px-5 py-2 rounded-lg bg-primary-dark text-white font-semibold" @click="plansStore.reload()">{{ t('common.retry') }}</button>
             </div>
             <SubscribeForm
               v-else
