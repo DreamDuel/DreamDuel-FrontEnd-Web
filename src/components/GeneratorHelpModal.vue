@@ -1,13 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { XMarkIcon } from '@heroicons/vue/24/solid';
 import BaseModal from './BaseModal.vue';
+import { usePlans } from '@/composables/usePlans';
 
 defineProps<{ open: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 const { t } = useI18n();
+const { dailyLimit, subscriptionDays } = usePlans();
 
-const STEPS = 5;
+const STEPS = 6;
+// Valores por defecto del backend, solo por si /api/plans todavía no respondió
+const params = computed(() => ({ limit: dailyLimit.value ?? 20, days: subscriptionDays.value ?? 30 }));
 </script>
 
 <template>
@@ -29,7 +34,7 @@ const STEPS = 5;
         {{ t('imageGenerator.helpModalTitle') }}
       </h2>
       <ol class="space-y-4 text-text-secondary text-sm">
-        <li v-for="n in STEPS" :key="n">{{ t(`imageGenerator.helpStep${n}`) }}</li>
+        <li v-for="n in STEPS" :key="n">{{ t(`imageGenerator.helpStep${n}`, params) }}</li>
       </ol>
       <button
         type="button"
