@@ -508,62 +508,110 @@ export default {
   legal: {
     lastUpdated: 'Last updated',
     contact: 'Contact',
+    language: 'Language',
+    // TODO(legal): this whole block is a draft written from how the app works.
+    // A lawyer must review it before publishing. The most sensitive points carry their own TODO.
     terms: {
-      title: 'Terms and Conditions',
+      title: 'Terms of service',
       section1: {
-        title: 'Acceptance of Terms',
-        content: 'By accessing and using DreamDuel, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you should not use our service.'
+        title: 'Acceptance',
+        content: 'By using DreamDuel you accept these terms. If you disagree with any of them, do not use the service. DreamDuel has no accounts or passwords: your subscription is identified only by a code.'
       },
       section2: {
-        title: 'Service Description',
-        content: 'DreamDuel is a subscription-based AI image generation service. Generated images are downloaded directly and we do not store them on our servers. We reserve the right to modify or discontinue the service at any time.'
+        title: 'The service',
+        content: 'DreamDuel generates images with artificial intelligence from a description and, optionally, a reference image. Images are delivered straight to your browser for you to download; we do not keep them on our servers. We may change, pause or discontinue features of the service.'
       },
       section3: {
-        title: 'Subscription and Code',
-        content: 'Your subscription is identified by a code. You are responsible for keeping it private, as anyone who has it can use your quota. If a generation fails, it does not count towards your quota. You must be at least 13 years old to use this service.'
+        title: 'Monthly subscription and payment',
+        // TODO(legal): confirm the 30 days and the 48-hour window match the backend configuration.
+        content: 'Access is by monthly subscription. You pay with PayPal the amount of the plan you choose, shown on the subscription page before you pay. Our team validates every payment by hand: the subscription becomes active when we validate it and lasts 30 days from then. There is no automatic renewal and no recurring charge: to keep using DreamDuel, you renew by paying again from “My plan”. If a payment is not received or cannot be validated within 48 hours, the request expires.'
       },
       section4: {
-        title: 'Generated Images and Rights',
-        content: 'Images generated through our service are downloaded directly by you and are not stored on our servers. You retain all rights to the images you generate and download. You are responsible for the use of generated images and must ensure you do not infringe on third-party rights.'
+        title: 'Usage limit',
+        content: 'Each subscription includes up to 20 images a day. Failed generations do not count towards the limit. The counter resets at midnight Lima time (UTC-5). A subscription can be used on up to 3 active devices at a time.'
       },
       section5: {
-        title: 'Prohibited Conduct',
-        content: 'DreamDuel is a service suitable for all audiences. You must not use it to generate illegal, sexual or explicit, offensive, harassing or violent content, or content that infringes on third-party rights. We reserve the right to cancel the subscriptions of anyone who violates these terms. Use of the service must comply with all applicable laws.'
+        title: 'Your code',
+        // TODO(legal): review liability for shared or leaked codes.
+        content: 'Your code is the only key to your subscription. Keep it private: anyone who has it can use your daily quota. If you lose it, write to {support} with your PayPal transaction ID and we will help you recover it.'
       },
       section6: {
-        title: 'Intellectual Property',
-        content: 'All content, features, and functionality of the service are the exclusive property of DreamDuel and are protected by copyright, trademarks, and other intellectual property laws.'
+        title: 'Family-friendly content',
+        // TODO(legal): review cancellation without refund for breaches.
+        content: 'DreamDuel is family friendly. You may not generate or try to generate nudity or sexual content, graphic violence, content involving minors inappropriately, hate speech, harassment, illegal content, or images that impersonate real people or infringe third-party rights. Automatic filters may block descriptions or images. We may cancel subscriptions that break this policy.'
       },
       section7: {
-        title: 'Limitation of Liability',
-        content: 'DreamDuel is provided "as is" without warranties of any kind. We will not be liable for indirect, incidental, or consequential damages resulting from the use or inability to use the service.'
+        title: 'Generated images',
+        // TODO(legal): ownership of AI-generated images varies by country; review the wording.
+        content: 'You may use the images you generate, including commercially, to the extent applicable law allows. You are responsible for how you use them and for not infringing third-party rights. Any reference image you upload must be yours or used with permission.'
+      },
+      section8: {
+        title: 'Refunds',
+        // TODO(legal): define the refund policy and how it fits Peru’s Consumer Protection Code and other applicable laws.
+        content: 'If your payment cannot be validated (for example, because the amount does not match the plan), we return it through PayPal. Once the subscription is active, if the service did not work for reasons attributable to us, you can ask for a proportional refund by writing to {support} within 7 days, with your code and PayPal transaction ID. We review every case.'
+      },
+      section9: {
+        title: 'Support',
+        content: 'For any question about payments, your code or the service, write to {support}. We answer during the support hours shown on the subscription page.'
+      },
+      section10: {
+        title: 'Availability and liability',
+        // TODO(legal): review the limitation of liability.
+        content: 'The service is provided “as is”. There may be interruptions, and the first image after a while without use can take 1 to 3 minutes. AI results may not match your description exactly. To the extent the law allows, we are not liable for indirect damages arising from use of the service.'
+      },
+      section11: {
+        title: 'Changes and governing law',
+        // TODO(legal): complete the governing law and jurisdiction.
+        content: 'We may update these terms; the date of the last update is shown above. If the changes are significant, we will announce them in the app. These terms are governed by the laws of the Republic of Peru.'
       }
     },
     privacy: {
-      title: 'Privacy Policy',
+      title: 'Privacy policy',
       section1: {
-        title: 'Information We Collect',
-        content: 'We keep your subscription code and its daily usage. The reference image you upload is used temporarily to generate your image, and we do not store generated images, as they are downloaded directly to your device. We also automatically collect information about your use of the service, such as IP address, browser type and pages visited, through analytics tools such as Microsoft Clarity.'
+        title: 'Controller',
+        // TODO(legal): add the name or company name, ID or tax number (RUC) and address of the data controller.
+        content: 'DreamDuel is responsible for the data described in this policy. For any privacy question, write to {privacy}.'
       },
       section2: {
-        title: 'Use of Information',
-        content: 'We use your information to provide and maintain the image generation service, validate your subscription, improve our service and protect platform security. We do not use the images you generate for any purpose, as we do not store them.'
+        title: 'What data we keep',
+        content: 'There are no accounts or passwords. We only keep: your subscription code, its plan, status and dates; the contact email, if you choose to give it; how many images you generate each day; for each payment, the PayPal transaction ID, the amount received and the dates; and a device identifier, which is a random number created by your browser, with the date it was last used, to apply the device limit. We never receive your card details: PayPal processes the payment and shows us the payer’s name and email as part of the transaction.'
       },
       section3: {
-        title: 'Sharing Information',
-        content: 'We do not sell your personal information. We may share your information with service providers who help us operate the platform, when required by law, or with your consent.'
+        title: 'Images and descriptions',
+        // TODO(legal): confirm with the generation provider whether it keeps logs of descriptions or images.
+        content: 'The reference image you upload is kept temporarily only to generate your image and is deleted once used or, at most, one hour later. Generated images are not kept on our servers: they are sent to your browser. Your description and reference image are sent to our generation provider only to create the image.'
       },
       section4: {
-        title: 'Cookies and Similar Technologies',
-        content: 'We use cookies and similar technologies to remember your preferences, understand how you use the service, and improve your experience. You can set your browser to reject cookies, but this may affect service functionality.'
+        title: 'Data on your device',
+        content: 'Your browser keeps your code, your language and the device identifier, so you do not have to type them every time. It also keeps your last generated image, so you can see it again with “See my last image”; that copy never leaves your device. You can delete the code from Settings with “Forget code”, and everything else by clearing the site data in your browser.'
       },
       section5: {
-        title: 'Data Security',
-        content: 'We implement technical and organizational security measures to protect your personal information. However, no method of Internet transmission is 100% secure, so we cannot guarantee absolute security.'
+        title: 'What we use it for',
+        content: 'To provide the service: validate your payments, activate and renew your subscription, apply the daily and device limits, answer your support requests and prevent fraud and abuse. We do not sell your data or use it for advertising.'
       },
       section6: {
-        title: 'Your Rights',
-        content: 'You have the right to access, correct, delete, or transfer your personal information. You may also object to the processing of your data or request its limitation. Contact us to exercise these rights.'
+        title: 'Who we share it with',
+        // TODO(legal): review the list of providers and international data transfers.
+        content: 'Only with the providers we need to run: hosting for the website and the API, the image generation server provider, PayPal for payments and Microsoft Clarity to understand how the website is used (pages visited, clicks, browser type and IP address). Some of these providers are outside your country. We may also share data when the law requires it.'
+      },
+      section7: {
+        title: 'How long we keep it',
+        // TODO(legal): define retention periods for subscriptions, payments and usage data.
+        content: 'The reference image, one hour at most. Subscription and daily usage data, while the subscription exists and for a reasonable time afterwards to handle claims. Payment data, for as long as accounting and tax obligations require.'
+      },
+      section8: {
+        title: 'Your rights',
+        // TODO(legal): review the procedure under Peru’s Personal Data Protection Law No. 29733 and other applicable laws.
+        content: 'You can ask to access, correct or delete your data, or object to its use, by writing to {privacy} with your subscription code. If you delete your data, the subscription stops working.'
+      },
+      section9: {
+        title: 'Minors',
+        // TODO(legal): define the minimum age and parental consent.
+        content: 'The content is family friendly, but payment must be made by an adult or with the permission of a parent or guardian.'
+      },
+      section10: {
+        title: 'Changes',
+        content: 'We may update this policy; the date of the last update is shown above. If the changes are significant, we will announce them in the app.'
       }
     }
   }

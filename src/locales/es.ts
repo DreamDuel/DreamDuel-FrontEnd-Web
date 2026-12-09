@@ -509,62 +509,110 @@ export default {
   legal: {
     lastUpdated: 'Última actualización',
     contact: 'Contacto',
+    language: 'Idioma',
+    // TODO(legal): todo este bloque es un borrador redactado a partir de cómo funciona la app.
+    // Debe revisarlo un abogado antes de publicarse. Los puntos más delicados llevan su propio TODO.
     terms: {
-      title: 'Términos y Condiciones',
+      title: 'Términos de servicio',
       section1: {
-        title: 'Aceptación de los Términos',
-        content: 'Al acceder y utilizar DreamDuel, aceptas estar sujeto a estos Términos y Condiciones. Si no estás de acuerdo con alguna parte de estos términos, no deberás utilizar nuestro servicio.'
+        title: 'Aceptación',
+        content: 'Al usar DreamDuel aceptas estos términos. Si no estás de acuerdo con alguno, no uses el servicio. DreamDuel no tiene cuentas ni contraseñas: tu suscripción se identifica solo con un código.'
       },
       section2: {
-        title: 'Descripción del Servicio',
-        content: 'DreamDuel es un servicio de generación de imágenes mediante inteligencia artificial que funciona por suscripción. Las imágenes generadas se descargan directamente y no las almacenamos en nuestros servidores. Nos reservamos el derecho de modificar o discontinuar el servicio en cualquier momento.'
+        title: 'El servicio',
+        content: 'DreamDuel genera imágenes con inteligencia artificial a partir de una descripción y, si quieres, de una imagen de referencia. Las imágenes se entregan directamente a tu navegador para que las descargues; no las guardamos en nuestros servidores. Podemos cambiar, pausar o discontinuar funciones del servicio.'
       },
       section3: {
-        title: 'Suscripción y Código',
-        content: 'Tu suscripción se identifica con un código. Eres responsable de mantenerlo en privado, ya que cualquier persona que lo tenga podrá usar tu cupo. Si una generación falla, no cuenta para tu cupo. Debes ser mayor de 13 años para usar este servicio.'
+        title: 'Suscripción mensual y pago',
+        // TODO(legal): confirmar que los 30 días y el plazo de 48 horas coinciden con la configuración del backend.
+        content: 'El acceso es por suscripción mensual. Pagas por PayPal el monto del plan que elijas, que se muestra en la página de suscripción antes de pagar. Cada pago lo valida a mano nuestro equipo: la suscripción se activa cuando lo validamos y dura 30 días desde ese momento. No hay renovación automática ni cobros recurrentes: para seguir usando DreamDuel, renuevas pagando de nuevo desde “Mi plan”. Si un pago no se recibe o no se puede validar en 48 horas, la solicitud caduca.'
       },
       section4: {
-        title: 'Imágenes Generadas y Derechos',
-        content: 'Las imágenes generadas mediante nuestro servicio son descargadas directamente por ti y no se almacenan en nuestros servidores. Conservas todos los derechos sobre las imágenes que generes y descargues. Eres responsable del uso que hagas de las imágenes generadas y debes asegurarte de no infringir derechos de terceros.'
+        title: 'Límite de uso',
+        content: 'Cada suscripción incluye hasta 20 imágenes al día. Las generaciones que fallan no cuentan para el límite. El contador se reinicia a medianoche, hora de Lima (UTC-5). Una suscripción puede usarse en hasta 3 dispositivos activos a la vez.'
       },
       section5: {
-        title: 'Conducta Prohibida',
-        content: 'DreamDuel es un servicio apto para todo público. No debes usarlo para generar contenido ilegal, sexual o explícito, ofensivo, acosador, violento o que infrinja los derechos de terceros. Nos reservamos el derecho de cancelar las suscripciones de quienes violen estos términos. El uso del servicio debe cumplir con todas las leyes aplicables.'
+        title: 'Tu código',
+        // TODO(legal): revisar la responsabilidad por códigos compartidos o filtrados.
+        content: 'Tu código es la única llave de tu suscripción. Guárdalo en privado: cualquiera que lo tenga puede usar tu cupo diario. Si lo pierdes, escríbenos a {support} con el ID de transacción de PayPal y te ayudaremos a recuperarlo.'
       },
       section6: {
-        title: 'Propiedad Intelectual',
-        content: 'Todo el contenido, características y funcionalidad del servicio son propiedad exclusiva de DreamDuel y están protegidos por derechos de autor, marcas registradas y otras leyes de propiedad intelectual.'
+        title: 'Contenido apto para todo público',
+        // TODO(legal): revisar la cancelación sin reembolso por incumplimiento.
+        content: 'DreamDuel es apto para todo público. No está permitido generar ni intentar generar desnudos o contenido sexual, violencia gráfica, contenido que involucre a menores de forma inapropiada, discursos de odio, acoso, contenido ilegal ni imágenes que suplanten a personas reales o infrinjan derechos de terceros. Filtros automáticos pueden bloquear descripciones o imágenes. Podemos cancelar las suscripciones que incumplan esta política.'
       },
       section7: {
-        title: 'Limitación de Responsabilidad',
-        content: 'DreamDuel se proporciona "tal cual" sin garantías de ningún tipo. No seremos responsables de daños indirectos, incidentales o consecuentes que resulten del uso o la imposibilidad de usar el servicio.'
+        title: 'Imágenes generadas',
+        // TODO(legal): la titularidad de imágenes generadas con IA varía según el país; revisar la redacción.
+        content: 'Puedes usar las imágenes que generes, también con fines comerciales, en la medida que lo permita la ley aplicable. Eres responsable de su uso y de no infringir derechos de terceros. La imagen de referencia que subas debe ser tuya o tener permiso para usarla.'
+      },
+      section8: {
+        title: 'Reembolsos',
+        // TODO(legal): definir la política de reembolsos y su encaje con el Código de Protección y Defensa del Consumidor (Perú) y otras leyes aplicables.
+        content: 'Si tu pago no se puede validar (por ejemplo, porque el monto no coincide con el plan), te lo devolvemos por PayPal. Una vez activada la suscripción, si el servicio no funcionó por causas atribuibles a nosotros, puedes pedir un reembolso proporcional escribiendo a {support} dentro de los 7 días siguientes, con tu código y el ID de transacción de PayPal. Revisamos cada caso.'
+      },
+      section9: {
+        title: 'Soporte',
+        content: 'Para cualquier consulta sobre pagos, tu código o el servicio, escríbenos a {support}. Respondemos en el horario de atención indicado en la página de suscripción.'
+      },
+      section10: {
+        title: 'Disponibilidad y responsabilidad',
+        // TODO(legal): revisar la limitación de responsabilidad.
+        content: 'El servicio se ofrece “tal cual”. Puede haber interrupciones, y la primera imagen después de un rato sin uso puede tardar de 1 a 3 minutos. Los resultados de la inteligencia artificial pueden no coincidir exactamente con tu descripción. En la medida que lo permita la ley, no respondemos por daños indirectos derivados del uso del servicio.'
+      },
+      section11: {
+        title: 'Cambios y ley aplicable',
+        // TODO(legal): completar la ley aplicable y la jurisdicción.
+        content: 'Podemos actualizar estos términos; la fecha de la última actualización aparece arriba. Si los cambios son importantes, lo avisaremos en la app. Estos términos se rigen por las leyes de la República del Perú.'
       }
     },
     privacy: {
-      title: 'Política de Privacidad',
+      title: 'Política de privacidad',
       section1: {
-        title: 'Información que Recopilamos',
-        content: 'Guardamos tu código de suscripción y su uso diario. La imagen de referencia que subes se usa de forma temporal para generar tu imagen, y no almacenamos las imágenes generadas, ya que se descargan directamente a tu dispositivo. También recopilamos automáticamente información sobre tu uso del servicio, como dirección IP, tipo de navegador y páginas visitadas, mediante herramientas de analítica como Microsoft Clarity.'
+        title: 'Responsable',
+        // TODO(legal): completar el nombre o razón social, documento de identidad o RUC y domicilio del responsable del tratamiento.
+        content: 'DreamDuel es responsable de los datos descritos en esta política. Para cualquier consulta de privacidad escríbenos a {privacy}.'
       },
       section2: {
-        title: 'Uso de la Información',
-        content: 'Utilizamos tu información para proporcionar y mantener el servicio de generación de imágenes, validar tu suscripción, mejorar nuestro servicio y proteger la seguridad de la plataforma. No utilizamos las imágenes que generas para ningún propósito, ya que no las almacenamos.'
+        title: 'Qué datos guardamos',
+        content: 'No hay cuentas ni contraseñas. Guardamos solo: tu código de suscripción, su plan, estado y fechas; el email de contacto, si decides darlo; el número de imágenes que generas cada día; de cada pago, el ID de transacción de PayPal, el monto recibido y las fechas; y un identificador de dispositivo, que es un número aleatorio creado por tu navegador, con la fecha de último uso, para aplicar el límite de dispositivos. No recibimos datos de tu tarjeta: el pago lo procesa PayPal, que nos muestra el nombre y el email de quien paga como parte de la transacción.'
       },
       section3: {
-        title: 'Compartir Información',
-        content: 'No vendemos tu información personal. Podemos compartir tu información con proveedores de servicios que nos ayudan a operar la plataforma, cuando la ley lo requiera, o con tu consentimiento.'
+        title: 'Imágenes y descripciones',
+        // TODO(legal): confirmar con el proveedor de generación si conserva registros de las descripciones o imágenes.
+        content: 'La imagen de referencia que subes se guarda de forma temporal solo para generar tu imagen y se borra al usarla o, como mucho, una hora después. Las imágenes generadas no se guardan en nuestros servidores: se envían a tu navegador. Tu descripción y tu imagen de referencia se envían a nuestro proveedor de generación solo para crear la imagen.'
       },
       section4: {
-        title: 'Cookies y Tecnologías Similares',
-        content: 'Utilizamos cookies y tecnologías similares para recordar tus preferencias, entender cómo usas el servicio y mejorar tu experiencia. Puedes configurar tu navegador para rechazar cookies, pero esto puede afectar la funcionalidad del servicio.'
+        title: 'Datos en tu dispositivo',
+        content: 'Tu navegador guarda tu código, tu idioma y el identificador de dispositivo, para que no tengas que escribirlos cada vez. También guarda tu última imagen generada, para que puedas volver a verla con “Ver mi última imagen”; esa copia no sale de tu dispositivo. Puedes borrar el código desde Configuración con “Olvidar código” y todo lo demás borrando los datos del sitio en tu navegador.'
       },
       section5: {
-        title: 'Seguridad de los Datos',
-        content: 'Implementamos medidas de seguridad técnicas y organizativas para proteger tu información personal. Sin embargo, ningún método de transmisión por Internet es 100% seguro, por lo que no podemos garantizar seguridad absoluta.'
+        title: 'Para qué los usamos',
+        content: 'Para prestar el servicio: validar tus pagos, activar y renovar tu suscripción, aplicar el límite diario y de dispositivos, responder a tus consultas de soporte y prevenir fraudes y abusos. No vendemos tus datos ni los usamos para publicidad.'
       },
       section6: {
-        title: 'Tus Derechos',
-        content: 'Tienes derecho a acceder, corregir, eliminar o transferir tu información personal. También puedes oponerte al procesamiento de tus datos o solicitar la limitación del mismo. Contáctanos para ejercer estos derechos.'
+        title: 'Con quién los compartimos',
+        // TODO(legal): revisar la lista de proveedores y las transferencias internacionales de datos.
+        content: 'Solo con los proveedores que necesitamos para funcionar: el alojamiento de la web y de la API, el proveedor de servidores de generación de imágenes, PayPal para los pagos y Microsoft Clarity para entender cómo se usa la web (páginas visitadas, clics, tipo de navegador y dirección IP). Algunos de estos proveedores están fuera de tu país. También podemos compartir datos si la ley nos obliga.'
+      },
+      section7: {
+        title: 'Cuánto tiempo los guardamos',
+        // TODO(legal): definir los plazos de conservación de suscripciones, pagos y datos de uso.
+        content: 'La imagen de referencia, como mucho una hora. Los datos de la suscripción y del uso diario, mientras la suscripción exista y durante un tiempo razonable después para atender reclamos. Los datos de los pagos, el tiempo que exijan las obligaciones contables y tributarias.'
+      },
+      section8: {
+        title: 'Tus derechos',
+        // TODO(legal): revisar el procedimiento conforme a la Ley N.º 29733 de Protección de Datos Personales (Perú) y otras leyes aplicables.
+        content: 'Puedes pedir acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso escribiendo a {privacy} con tu código de suscripción. Si borras tus datos, la suscripción deja de funcionar.'
+      },
+      section9: {
+        title: 'Menores de edad',
+        // TODO(legal): definir la edad mínima y el consentimiento de padres o tutores.
+        content: 'El contenido es apto para todo público, pero el pago debe hacerlo una persona mayor de edad o con permiso de sus padres o tutores.'
+      },
+      section10: {
+        title: 'Cambios',
+        content: 'Podemos actualizar esta política; la fecha de la última actualización aparece arriba. Si los cambios son importantes, lo avisaremos en la app.'
       }
     }
   }
