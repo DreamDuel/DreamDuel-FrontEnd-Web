@@ -19,7 +19,8 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [
-      vue(),
+      // Las rutas absolutas (/Logo.png) son de public/: se sirven tal cual, sin importarlas como módulo
+      vue({ template: { transformAssetUrls: { includeAbsolute: false } } }),
       // En los tests los mensajes se compilan en tiempo de ejecución, así se pueden inspeccionar como texto
       mode !== 'test' &&
         VueI18nPlugin({
