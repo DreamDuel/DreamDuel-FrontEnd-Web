@@ -128,6 +128,44 @@ export default {
       }
     }
   },
+  seo: {
+    home: {
+      title: 'Generador de imágenes con IA',
+      description: 'Describe lo que imaginas y DreamDuel lo convierte en una imagen única con inteligencia artificial. Suscripción mensual, apta para todo público.'
+    },
+    images: {
+      title: 'Crear imagen',
+      description: 'Escribe tu idea, añade una imagen de referencia si quieres y genera una imagen única con IA.'
+    },
+    subscribe: {
+      title: 'Suscribirme',
+      description: 'Elige tu plan mensual, paga con PayPal y empieza a crear imágenes con IA todos los días.'
+    },
+    account: {
+      title: 'Mi plan',
+      description: 'Consulta el estado de tu suscripción, tu uso de hoy y renueva tu plan.'
+    },
+    gallery: {
+      title: 'Galería de inspiración',
+      description: 'Ejemplos de imágenes hechas con DreamDuel: copia el prompt o crea algo así con un clic.'
+    },
+    settings: {
+      title: 'Configuración',
+      description: 'Idioma y preferencias de DreamDuel.'
+    },
+    terms: {
+      title: 'Términos de servicio',
+      description: 'Términos de servicio de DreamDuel.'
+    },
+    privacy: {
+      title: 'Política de privacidad',
+      description: 'Qué datos guarda DreamDuel y para qué.'
+    },
+    admin: {
+      title: 'Admin',
+      description: 'Panel de administración.'
+    }
+  },
   subscription: {
     codePlaceholder: 'DD-XXXX-XXXX',
     perMonth: '/mes',

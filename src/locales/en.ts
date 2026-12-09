@@ -127,6 +127,44 @@ export default {
       }
     }
   },
+  seo: {
+    home: {
+      title: 'AI image generator',
+      description: 'Describe what you imagine and DreamDuel turns it into a unique image with artificial intelligence. Monthly subscription, family friendly.'
+    },
+    images: {
+      title: 'Create image',
+      description: 'Write your idea, add a reference image if you like and generate a unique AI image.'
+    },
+    subscribe: {
+      title: 'Subscribe',
+      description: 'Choose your monthly plan, pay with PayPal and start creating AI images every day.'
+    },
+    account: {
+      title: 'My plan',
+      description: 'Check your subscription status, today’s usage and renew your plan.'
+    },
+    gallery: {
+      title: 'Inspiration gallery',
+      description: 'Examples made with DreamDuel: copy the prompt or create something like it in one click.'
+    },
+    settings: {
+      title: 'Settings',
+      description: 'DreamDuel language and preferences.'
+    },
+    terms: {
+      title: 'Terms of service',
+      description: 'DreamDuel terms of service.'
+    },
+    privacy: {
+      title: 'Privacy policy',
+      description: 'What data DreamDuel keeps and why.'
+    },
+    admin: {
+      title: 'Admin',
+      description: 'Admin panel.'
+    }
+  },
   subscription: {
     codePlaceholder: 'DD-XXXX-XXXX',
     perMonth: '/month',

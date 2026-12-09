@@ -3,10 +3,14 @@ import { computed } from 'vue';
 import { RouterView, useRoute } from 'vue-router';
 import MainLayout from '@/layouts/MainLayout.vue';
 import ActivationToast from '@/components/ActivationToast.vue';
+import { useRouteHead } from '@/composables/useRouteHead';
 import { useSubscriptionSync } from '@/composables/useSubscription';
 
 const route = useRoute();
 const hideLayout = computed(() => route.meta.hideNavigation);
+
+// Título, descripción, Open Graph y robots por ruta e idioma
+useRouteHead();
 
 // Polling del pago pendiente y refresco al volver a la pestaña, para toda la app
 useSubscriptionSync();
