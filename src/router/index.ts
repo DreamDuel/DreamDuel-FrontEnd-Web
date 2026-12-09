@@ -1,5 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { useSubscription } from '@/composables/useSubscription';
+import { setRobots } from '@/utils/head';
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    hideNavigation?: boolean;
+    /** Contenido de <meta name="robots"> para la ruta */
+    robots?: string;
+  }
+}
 
 const hasSubscriptionCode = () => useSubscription().hasCode.value;
 
@@ -58,6 +67,13 @@ const router = createRouter({
       meta: { hideNavigation: true }
     },
     {
+      // Panel de administración: carga diferida, fuera de la navegación y sin indexar
+      path: '/admin',
+      name: 'admin',
+      component: () => import('@/views/AdminView.vue'),
+      meta: { hideNavigation: true, robots: 'noindex, nofollow' }
+    },
+    {
       path: '/:pathMatch(.*)*',
       redirect: '/'
     }
@@ -65,6 +81,10 @@ const router = createRouter({
   scrollBehavior(_to, _from, savedPosition) {
     return savedPosition ?? { top: 0 };
   }
+});
+
+router.afterEach((to) => {
+  setRobots(to.meta.robots);
 });
 
 export default router;

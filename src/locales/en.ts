@@ -256,6 +256,108 @@ export default {
     ABORTED: 'The request was cancelled.',
     INVALID_RESPONSE: 'The server sent an unexpected response. Please try again.'
   },
+  admin: {
+    title: 'Administration',
+    logout: 'Log out',
+    refresh: 'Refresh',
+    loadMore: 'Load more',
+    noteLabel: 'Note (optional)',
+    daysLabel: 'Days (1 to 365)',
+    daysInvalid: 'Enter a whole number between 1 and 365.',
+    login: {
+      title: 'Admin panel',
+      text: 'Paste the ADMIN_TOKEN. It is kept only in this tab and deleted when you close it.',
+      tokenLabel: 'Admin token',
+      submit: 'Log in',
+      required: 'Paste the token to log in.'
+    },
+    tabs: {
+      payments: 'Payments',
+      subscriptions: 'Subscriptions',
+      manual: 'Create manually',
+      stats: 'Stats'
+    },
+    payments: {
+      count: 'Pending payments: {n}',
+      empty: 'There are no pending payments.'
+    },
+    kind: {
+      new: 'New',
+      renewal: 'Renewal'
+    },
+    age: {
+      minutes: '{m} min ago',
+      hours: '{h} h {m} min ago',
+      days: '{d} d {h} h ago'
+    },
+    cols: {
+      code: 'Code',
+      plan: 'Plan',
+      kind: 'Type',
+      amount: 'Expected amount',
+      age: 'Age',
+      contact: 'Contact',
+      actions: 'Actions'
+    },
+    approve: {
+      action: 'Approve',
+      title: 'Approve payment',
+      expected: 'expected {amount}',
+      txnLabel: 'PayPal transaction ID',
+      txnRequired: 'The transaction ID is required.',
+      txnInvalid: 'It must have 6 to 64 letters, numbers or hyphens.',
+      amountLabel: 'Amount received (USD)',
+      amountRequired: 'The amount received is required.',
+      amountInvalid: 'Enter an amount greater than 0, with up to 2 decimals.',
+      planLabel: 'Plan',
+      planHint: 'Change it if the payment doesn’t match the chosen plan (e.g. PE paid from outside Peru).',
+      submit: 'Approve and activate',
+      done: 'Payment for {code} approved.'
+    },
+    reject: {
+      action: 'Reject',
+      title: 'Reject the payment?',
+      text: 'The payment for {code} will be rejected. If it was a new subscription, the code will stop working.',
+      done: 'Payment for {code} rejected.'
+    },
+    subs: {
+      searchLabel: 'Search by code or contact',
+      statusLabel: 'Status',
+      allStatuses: 'All statuses',
+      search: 'Search',
+      count: 'Results: {n}',
+      until: 'until {date}',
+      extend: 'Extend',
+      resetDevices: 'Reset devices',
+      cancel: 'Cancel subscription',
+      extended: '{code} extended by {days} days.',
+      cancelled: '{code} cancelled.',
+      reset: '{code}: {n} devices freed.',
+      confirm: {
+        extend: { title: 'Extend subscription', text: 'How many days do you want to add to {code}?', action: 'Extend' },
+        cancel: { title: 'Cancel the subscription?', text: '{code} will stop working and its pending payment will be rejected.', action: 'Cancel subscription' },
+        reset: { title: 'Reset devices?', text: 'All devices of {code} will be freed.', action: 'Reset' }
+      }
+    },
+    manual: {
+      text: 'Create an already active subscription, as a courtesy or compensation.',
+      contactLabel: 'Contact (optional)',
+      submit: 'Create subscription',
+      created: 'Code created'
+    },
+    stats: {
+      active: 'Active · {plan}',
+      revenueMonth: 'Revenue this month (USD)',
+      imagesToday: 'Images today',
+      pending: 'Pending payments',
+      expiring: 'Expire within 3 days',
+      expiringList: 'Expiring soon',
+      byDay: 'Revenue and images by day',
+      day: 'Day',
+      revenue: 'Revenue (USD)',
+      images: 'Images'
+    }
+  },
   settings: {
     title: 'Settings',
     preferences: {

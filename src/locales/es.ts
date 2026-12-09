@@ -257,6 +257,108 @@ export default {
     ABORTED: 'La petición se canceló.',
     INVALID_RESPONSE: 'El servidor envió una respuesta inesperada. Inténtalo de nuevo.'
   },
+  admin: {
+    title: 'Administración',
+    logout: 'Salir',
+    refresh: 'Actualizar',
+    loadMore: 'Cargar más',
+    noteLabel: 'Nota (opcional)',
+    daysLabel: 'Días (1 a 365)',
+    daysInvalid: 'Escribe un número entero entre 1 y 365.',
+    login: {
+      title: 'Panel de administración',
+      text: 'Pega el ADMIN_TOKEN. Se guarda solo en esta pestaña y se borra al cerrarla.',
+      tokenLabel: 'Token de administración',
+      submit: 'Entrar',
+      required: 'Pega el token para entrar.'
+    },
+    tabs: {
+      payments: 'Pagos',
+      subscriptions: 'Suscripciones',
+      manual: 'Crear manual',
+      stats: 'Estadísticas'
+    },
+    payments: {
+      count: 'Pagos pendientes: {n}',
+      empty: 'No hay pagos pendientes.'
+    },
+    kind: {
+      new: 'Nueva',
+      renewal: 'Renovación'
+    },
+    age: {
+      minutes: 'hace {m} min',
+      hours: 'hace {h} h {m} min',
+      days: 'hace {d} d {h} h'
+    },
+    cols: {
+      code: 'Código',
+      plan: 'Plan',
+      kind: 'Tipo',
+      amount: 'Monto esperado',
+      age: 'Antigüedad',
+      contact: 'Contacto',
+      actions: 'Acciones'
+    },
+    approve: {
+      action: 'Aprobar',
+      title: 'Aprobar pago',
+      expected: 'esperado {amount}',
+      txnLabel: 'ID de transacción de PayPal',
+      txnRequired: 'El ID de transacción es obligatorio.',
+      txnInvalid: 'Debe tener entre 6 y 64 letras, números o guiones.',
+      amountLabel: 'Monto recibido (USD)',
+      amountRequired: 'El monto recibido es obligatorio.',
+      amountInvalid: 'Escribe un monto mayor que 0, con hasta 2 decimales.',
+      planLabel: 'Plan',
+      planHint: 'Cámbialo si el pago no corresponde al plan elegido (p. ej. PE pagado desde fuera de Perú).',
+      submit: 'Aprobar y activar',
+      done: 'Pago de {code} aprobado.'
+    },
+    reject: {
+      action: 'Rechazar',
+      title: '¿Rechazar el pago?',
+      text: 'El pago de {code} quedará rechazado. Si era una suscripción nueva, el código dejará de servir.',
+      done: 'Pago de {code} rechazado.'
+    },
+    subs: {
+      searchLabel: 'Buscar por código o contacto',
+      statusLabel: 'Estado',
+      allStatuses: 'Todos los estados',
+      search: 'Buscar',
+      count: 'Resultados: {n}',
+      until: 'hasta el {date}',
+      extend: 'Extender',
+      resetDevices: 'Reiniciar dispositivos',
+      cancel: 'Cancelar suscripción',
+      extended: '{code} extendida {days} días.',
+      cancelled: '{code} cancelada.',
+      reset: '{code}: {n} dispositivos liberados.',
+      confirm: {
+        extend: { title: 'Extender suscripción', text: '¿Cuántos días quieres sumar a {code}?', action: 'Extender' },
+        cancel: { title: '¿Cancelar la suscripción?', text: '{code} dejará de funcionar y se rechazará su pago pendiente.', action: 'Cancelar suscripción' },
+        reset: { title: '¿Reiniciar dispositivos?', text: 'Se liberarán todos los dispositivos de {code}.', action: 'Reiniciar' }
+      }
+    },
+    manual: {
+      text: 'Crea una suscripción ya activa, de cortesía o como compensación.',
+      contactLabel: 'Contacto (opcional)',
+      submit: 'Crear suscripción',
+      created: 'Código creado'
+    },
+    stats: {
+      active: 'Activas · {plan}',
+      revenueMonth: 'Ingresos del mes (USD)',
+      imagesToday: 'Imágenes de hoy',
+      pending: 'Pagos pendientes',
+      expiring: 'Vencen en 3 días',
+      expiringList: 'Vencen pronto',
+      byDay: 'Ingresos e imágenes por día',
+      day: 'Día',
+      revenue: 'Ingresos (USD)',
+      images: 'Imágenes'
+    }
+  },
   settings: {
     title: 'Configuración',
     preferences: {

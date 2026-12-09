@@ -11,7 +11,9 @@ const router = useRouter();
 const sub = useSubscription();
 
 // En /subscribe y /account el aviso ya se muestra dentro de la página
-const visible = computed(() => sub.justActivated.value && route.name !== 'subscribe' && route.name !== 'account');
+const visible = computed(
+  () => sub.justActivated.value && !route.meta.hideNavigation && route.name !== 'subscribe' && route.name !== 'account'
+);
 
 function start() {
   sub.acknowledgeActivation();
